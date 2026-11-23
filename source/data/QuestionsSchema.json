@@ -34,12 +34,17 @@
           "C": {
             "type": "string",
             "minLength": 1
+          },
+          "correct": {
+            "type": "string",
+            "enum": ["A", "B", "C"]
           }
         },
         "required": [
           "A",
           "B",
-          "C"
+          "C",
+          "correct"
         ]
       }
     }

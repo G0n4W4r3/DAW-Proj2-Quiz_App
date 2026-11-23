@@ -39,16 +39,4 @@ public class QuestionBank {
             e.printStackTrace();
         }
     }
-
-    
-    public void PrintQuestionsAndAnswers(){
-        for (Question question : questions) {
-            System.out.println("-------------------------------------");
-            System.out.println("Category: " + question.GetCategory());
-            System.out.println("Question: " + question.GetContent());
-            for (Answer answer : question.GetAnswers()) {
-                System.out.println("> " + answer.GetAnswerContent());
-            }
-        }
-    }
 }
