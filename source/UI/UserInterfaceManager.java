@@ -27,11 +27,11 @@ public class UserInterfaceManager {
         this.cardLayout = new CardLayout();
         this.container = new JPanel(cardLayout);
 
-        registerScreen(WELCOME, new WelcomeScreen(this));
-        registerScreen(SETUP,   new SetupScreen(this));
-        registerScreen(QUIZ,    new QuizScreen(this));
-        registerScreen(RESULT,  new ResultScreen(this));
-        registerScreen(STATS,   new StatsScreen(this));
+        RegisterScreen(WELCOME, new WelcomeScreen(this));
+        RegisterScreen(SETUP,   new SetupScreen(this));
+        RegisterScreen(QUIZ,    new QuizScreen(this));
+        RegisterScreen(RESULT,  new ResultScreen(this));
+        RegisterScreen(STATS,   new StatsScreen(this));
 
         frame = new JFrame("Pet Quiz");
         frame.setContentPane(container);
@@ -41,21 +41,21 @@ public class UserInterfaceManager {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-        show(WELCOME);
+        Show(WELCOME);
     }
 
-    private void registerScreen(String name, BaseInterface screen) {
+    private void RegisterScreen(String name, BaseInterface screen) {
         screens.put(name, screen);
         container.add(screen, name);
     }
 
-    public void show(String name) {
+    public void Show(String name) {
         BaseInterface screen = screens.get(name);
         screen.onShow();
         cardLayout.show(container, name);
     }
 
-    public QuizEngine getEngine() {
+    public QuizEngine GetEngine() {
         return engine;
     }
 }

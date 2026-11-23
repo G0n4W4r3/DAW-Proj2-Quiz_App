@@ -8,16 +8,14 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 
-public final class UiFactory {
-    private UiFactory() {}
-
-    public static JButton primaryButton(String text) {
-        return styledButton(text, Theme.SPECIAL_DARK_BLUE, Theme.SIMPLE_WHITE,
+public final class UIFactory {
+    public static JButton PrimaryButton(String text) {
+        return StyledButton(text, Theme.SPECIAL_DARK_BLUE, Theme.SIMPLE_WHITE,
                 Theme.SPECIAL_DARK_BLUE.darker());
     }
 
-    public static JButton secondaryButton(String text) {
-        return styledButton(text, Theme.BACK_DARKER_BROWN, Theme.SIMPLE_WHITE,
+    public static JButton SecondaryButton(String text) {
+        return StyledButton(text, Theme.BACK_DARKER_BROWN, Theme.SIMPLE_WHITE,
                 Theme.BACK_DARKER_BROWN.darker());
     }
 
@@ -38,7 +36,7 @@ public final class UiFactory {
         return b;
     }
 
-    private static JButton styledButton(String text, Color bg, Color fg, Color border) {
+    private static JButton StyledButton(String text, Color bg, Color fg, Color border) {
         JButton b = new JButton(text);
         b.setFont(Theme.FONT_BUTTON);
         b.setForeground(fg);
@@ -55,34 +53,34 @@ public final class UiFactory {
         return b;
     }
 
-    public static JLabel title(String text) {
+    public static JLabel Title(String text) {
         JLabel l = new JLabel(text);
         l.setFont(Theme.FONT_TITLE);
         l.setForeground(Theme.SPECIAL_DARK_BLUE);
         return l;
     }
 
-    public static JLabel subtitle(String text) {
+    public static JLabel Subtitle(String text) {
         JLabel l = new JLabel(text);
         l.setFont(Theme.FONT_SUB);
         l.setForeground(Theme.SIMPLE_DARK_GRAY);
         return l;
     }
 
-    public static JLabel body(String text) {
+    public static JLabel Body(String text) {
         JLabel l = new JLabel(text);
         l.setFont(Theme.FONT_BODY);
         l.setForeground(Theme.SIMPLE_DARK_GRAY);
         return l;
     }
 
-    public static JPanel transparentPanel() {
+    public static JPanel TransparentPanel() {
         JPanel p = new JPanel();
         p.setOpaque(false);
         return p;
     }
 
-    public static JPanel cardPanel() {
+    public static JPanel CardPanel() {
         JPanel p = new JPanel();
         p.setBackground(Theme.VISIT_BG);
         p.setBorder(BorderFactory.createCompoundBorder(

@@ -18,13 +18,13 @@ public class StatsScreen extends BaseInterface {
         center.setBackground(Theme.VISIT_BG);
         center.setBorder(javax.swing.BorderFactory.createEmptyBorder(70, 40, 40, 40));
 
-        JLabel title = UiFactory.title("Estadístiques");
+        JLabel title = UIFactory.Title("Estadístiques");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = UiFactory.subtitle("Historial de partides");
+        JLabel subtitle = UIFactory.Subtitle("Historial de partides");
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton exit = UiFactory.secondaryButton("Sortir");
+        JButton exit = UIFactory.SecondaryButton("Sortir");
         exit.setAlignmentX(Component.CENTER_ALIGNMENT);
         exit.addActionListener(e -> System.exit(0));
 

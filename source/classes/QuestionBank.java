@@ -2,41 +2,49 @@ package classes;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.io.IOException;
 
 public class QuestionBank {
+
+    private static final String DEFAULT_PATH = "source/data/QuestionsDataBase.json";
     private Question[] questions;
 
     public QuestionBank() {
         try {
-            String jsonString = new String(Files.readAllBytes(Paths.get("source/data/QuestionsDataBase.json")));
-            
-            if (jsonString.startsWith("\uFEFF")) {
-                jsonString = jsonString.substring(1);
-            }
-
-            JSONArray questionsArray = new JSONArray(jsonString);
-            this.questions = new Question[questionsArray.length()];
-
-            for (int i = 0; i < questionsArray.length(); i++) {
-                JSONObject questionObj = questionsArray.getJSONObject(i);
-                
-                String questionText = questionObj.getString("question");
-                String category = questionObj.getString("category");
-                
-                JSONObject answersObj = questionObj.getJSONObject("answers");
-                
-                Answer[] answers = new Answer[3];
-                answers[0] = new Answer(answersObj.getString("A"));
-                answers[1] = new Answer(answersObj.getString("B"));
-                answers[2] = new Answer(answersObj.getString("C"));
-                
-                this.questions[i] = new Question(category, questionText, answers);
-            }
+            this.questions = ParseQuestions(ReadFile(DEFAULT_PATH));
         } catch (IOException e) {
-            e.printStackTrace();
+            throw new IllegalStateException("Unable to load JSON for Question Bank... ", e);
         }
+    }
+
+    private String ReadFile(String path) throws IOException {
+        String content = new String(Files.readAllBytes(Paths.get(path)));
+        return content.startsWith("\uFEFF") ? content.substring(1) : content;
+    }
+
+    private Question[] ParseQuestions(String jsonString) {
+        JSONArray array = new JSONArray(jsonString);
+        Question[] result = new Question[array.length()];
+        for (int i = 0; i < array.length(); i++) {
+            result[i] = ParseQuestion(array.getJSONObject(i));
+        }
+        return result;
+    }
+
+    private Question ParseQuestion(JSONObject obj) {
+        JSONObject answersObj = obj.getJSONObject("answers");
+        Answer[] answers = {
+            ParseAnswer(answersObj.getJSONObject("A")),
+            ParseAnswer(answersObj.getJSONObject("B")),
+            ParseAnswer(answersObj.getJSONObject("C"))
+        };
+        return new Question(obj.getString("category"), obj.getString("question"), answers);
+    }
+
+    private Answer ParseAnswer(JSONObject obj) {
+        return new Answer(obj.getString("content"), obj.getBoolean("correct"));
     }
 }

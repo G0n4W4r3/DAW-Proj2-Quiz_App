@@ -18,15 +18,15 @@ public class WelcomeScreen extends BaseInterface {
         center.setBackground(Theme.VISIT_BG);
         center.setBorder(javax.swing.BorderFactory.createEmptyBorder(70, 40, 40, 40));
 
-        JLabel title = UiFactory.title("Pet Quiz");
+        JLabel title = UIFactory.Title("Pet Quiz");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = UiFactory.subtitle("Aprèn a cuidar la teva mascota");
+        JLabel subtitle = UIFactory.Subtitle("Aprèn a cuidar la teva mascota");
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton start = UiFactory.primaryButton("Començar");
+        JButton start = UIFactory.PrimaryButton("Començar");
         start.setAlignmentX(Component.CENTER_ALIGNMENT);
-        start.addActionListener(e -> manager.show(UserInterfaceManager.SETUP));
+        start.addActionListener(e -> manager.Show(UserInterfaceManager.SETUP));
 
         center.add(title);
         center.add(Box.createRigidArea(new Dimension(0, 10)));

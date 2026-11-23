@@ -1,8 +1,8 @@
 {
   "type": "array",
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "minItems": 2,
-  "$comment": "^ Should be 40",
+  "description": "",
+  "minItems": 1,
   "uniqueItems": true,
   "items": {
     "type": "object",
@@ -24,27 +24,58 @@
         "type": "object",
         "properties": {
           "A": {
-            "type": "string",
-            "minLength": 1
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "minLength": 1
+              },
+              "correct": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "content",
+              "correct"
+            ]
           },
           "B": {
-            "type": "string",
-            "minLength": 1
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "minLength": 1
+              },
+              "correct": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "content",
+              "correct"
+            ]
           },
           "C": {
-            "type": "string",
-            "minLength": 1
-          },
-          "correct": {
-            "type": "string",
-            "enum": ["A", "B", "C"]
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "minLength": 1
+              },
+              "correct": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "content",
+              "correct"
+            ]
           }
         },
         "required": [
           "A",
           "B",
-          "C",
-          "correct"
+          "C"
         ]
       }
     }

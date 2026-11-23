@@ -25,6 +25,4 @@ public final class Theme {
     public static final Font FONT_SUB    = new Font("SansSerif", Font.PLAIN, 15);
     public static final Font FONT_BODY   = new Font("SansSerif", Font.PLAIN, 14);
     public static final Font FONT_BUTTON = new Font("SansSerif", Font.BOLD, 15);
-
-    private Theme() {}
 }

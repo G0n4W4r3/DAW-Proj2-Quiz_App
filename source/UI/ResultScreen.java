@@ -18,15 +18,15 @@ public class ResultScreen extends BaseInterface {
         center.setBackground(Theme.VISIT_BG);
         center.setBorder(javax.swing.BorderFactory.createEmptyBorder(70, 40, 40, 40));
 
-        JLabel title = UiFactory.title("Resultat");
+        JLabel title = UIFactory.Title("Resultat");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = UiFactory.subtitle("Aquí veuràs la teva puntuació");
+        JLabel subtitle = UIFactory.Subtitle("Aquí veuràs la teva puntuació");
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton next = UiFactory.primaryButton("Veure Estadístiques");
+        JButton next = UIFactory.PrimaryButton("Veure Estadístiques");
         next.setAlignmentX(Component.CENTER_ALIGNMENT);
-        next.addActionListener(e -> manager.show(UserInterfaceManager.STATS));
+        next.addActionListener(e -> manager.Show(UserInterfaceManager.STATS));
 
         center.add(title);
         center.add(Box.createRigidArea(new Dimension(0, 10)));

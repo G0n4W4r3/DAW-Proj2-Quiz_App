@@ -5,7 +5,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 class main {
-    public static void main(String[] args) {
+    public static void main() {
         UIManager.put("Panel.background", Theme.VISIT_BG);
         UIManager.put("Label.foreground", Theme.SIMPLE_DARK_GRAY);
         UIManager.put("Label.font", Theme.FONT_BODY);

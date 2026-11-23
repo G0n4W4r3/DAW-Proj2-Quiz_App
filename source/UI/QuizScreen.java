@@ -18,15 +18,15 @@ public class QuizScreen extends BaseInterface {
         center.setBackground(Theme.VISIT_BG);
         center.setBorder(javax.swing.BorderFactory.createEmptyBorder(70, 40, 40, 40));
 
-        JLabel title = UiFactory.title("Pregunta");
+        JLabel title = UIFactory.Title("Pregunta");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = UiFactory.subtitle("Selecciona una resposta");
+        JLabel subtitle = UIFactory.Subtitle("Selecciona una resposta");
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton next = UiFactory.primaryButton("Veure Resultat");
+        JButton next = UIFactory.PrimaryButton("Veure Resultat");
         next.setAlignmentX(Component.CENTER_ALIGNMENT);
-        next.addActionListener(e -> manager.show(UserInterfaceManager.RESULT));
+        next.addActionListener(e -> manager.Show(UserInterfaceManager.RESULT));
 
         center.add(title);
         center.add(Box.createRigidArea(new Dimension(0, 10)));

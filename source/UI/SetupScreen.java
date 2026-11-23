@@ -18,15 +18,15 @@ public class SetupScreen extends BaseInterface {
         center.setBackground(Theme.VISIT_BG);
         center.setBorder(javax.swing.BorderFactory.createEmptyBorder(70, 40, 40, 40));
 
-        JLabel title = UiFactory.title("Configuració");
+        JLabel title = UIFactory.Title("Configuració");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = UiFactory.subtitle("Tria categoria i nombre de preguntes");
+        JLabel subtitle = UIFactory.Subtitle("Tria categoria i nombre de preguntes");
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton start = UiFactory.primaryButton("Començar Quiz");
+        JButton start = UIFactory.PrimaryButton("Començar Quiz");
         start.setAlignmentX(Component.CENTER_ALIGNMENT);
-        start.addActionListener(e -> manager.show(UserInterfaceManager.QUIZ));
+        start.addActionListener(e -> manager.Show(UserInterfaceManager.QUIZ));
 
         center.add(title);
         center.add(Box.createRigidArea(new Dimension(0, 10)));
