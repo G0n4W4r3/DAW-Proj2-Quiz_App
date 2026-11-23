@@ -2,7 +2,10 @@
     "json.schemas": [
         {
             "fileMatch": ["source/data/QuestionsDataBase.json"],
-            "url": "source/data/QuestionsSchema.json"
+            "url": "./source/data/QuestionsSchema.json"
         }
+    ],
+    "java.project.referencedLibraries": [
+        "source/lib/**/*.jar"
     ]
 }

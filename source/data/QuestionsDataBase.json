@@ -1,6 +1,7 @@
 [
     {
         "question": "Quantes hores hauria de dormir un gos?",
+        "category": "Gossos",
         "answers":{
             "A": "De 10 a 20 hores en funció de l'edat i la raça.",
             "B": "Unes 7 hores, sense importar edat o raça.",
@@ -9,6 +10,7 @@
     },
     {
         "question": "Quantes hores hauria de dormir un gat?",
+        "category": "Gats",
         "answers":{
             "A": "De 14 a 21 hores en funció de l'edat i la raça.",
             "B": "Unes 9 hores, sense importar edat o raça.",
