@@ -1,0 +1,47 @@
+{
+  "type": "array",
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "minItems": 2,
+  "$comment": "^ Should be 40",
+  "uniqueItems": true,
+  "items": {
+    "type": "object",
+    "required": [
+      "question",
+      "category",
+      "answers"
+    ],
+    "properties": {
+      "question": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1
+      },
+      "answers": {
+        "type": "object",
+        "properties": {
+          "A": {
+            "type": "string",
+            "minLength": 1
+          },
+          "B": {
+            "type": "string",
+            "minLength": 1
+          },
+          "C": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    }
+  }
+}

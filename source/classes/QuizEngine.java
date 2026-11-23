@@ -1,9 +1,8 @@
 package classes;
 
 public class QuizEngine {
-    private QuestionBank questionBank;
+    private QuestionBank questionBank = new QuestionBank();
     public void QuizEngine(){
-        questionBank = new QuestionBank();
         questionBank.PrintQuestionsAndAnswers();
     }
 }
