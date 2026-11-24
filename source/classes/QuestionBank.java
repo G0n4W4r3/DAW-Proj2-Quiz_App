@@ -6,6 +6,11 @@ import org.json.JSONObject;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
 public class QuestionBank {
 
@@ -46,5 +51,37 @@ public class QuestionBank {
 
     private Answer ParseAnswer(JSONObject obj) {
         return new Answer(obj.getString("content"), obj.getBoolean("correct"));
+    }
+
+    public List<String> GetCategories() {
+        Set<String> set = new LinkedHashSet<>();
+        for (Question q : questions) {
+            set.add(q.GetCategory());
+        }
+        return new ArrayList<>(set);
+    }
+
+    public int CountByCategory(String category) {
+        int count = 0;
+        for (Question q : questions) {
+            if (q.GetCategory().equalsIgnoreCase(category)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public List<Question> GetRandomQuestions(String category, int amount) {
+        List<Question> pool = new ArrayList<>();
+        for (Question q : questions) {
+            if (q.GetCategory().equalsIgnoreCase(category)) {
+                pool.add(q);
+            }
+        }
+        if (pool.size() < amount) {
+            throw new IllegalArgumentException("Not enough questions in category " + category);
+        }
+        Collections.shuffle(pool);
+        return pool.subList(0, amount);
     }
 }

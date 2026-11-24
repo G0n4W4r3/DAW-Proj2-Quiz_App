@@ -10,7 +10,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 
 public class WelcomeScreen extends BaseInterface {
-    public WelcomeScreen(UserInterfaceManager manager) {
+    public WelcomeScreen(UsrIntManager manager) {
         super(manager);
 
         JPanel center = new JPanel();
@@ -18,15 +18,15 @@ public class WelcomeScreen extends BaseInterface {
         center.setBackground(Theme.VISIT_BG);
         center.setBorder(javax.swing.BorderFactory.createEmptyBorder(70, 40, 40, 40));
 
-        JLabel title = UIFactory.Title("Pet Quiz");
+        JLabel title = UsrIntFactory.Title("Pet Quiz");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = UIFactory.Subtitle("Aprèn a cuidar la teva mascota");
+        JLabel subtitle = UsrIntFactory.Subtitle("Aprèn a cuidar la teva mascota");
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton start = UIFactory.PrimaryButton("Començar");
+        JButton start = UsrIntFactory.PrimaryButton("Començar");
         start.setAlignmentX(Component.CENTER_ALIGNMENT);
-        start.addActionListener(e -> manager.Show(UserInterfaceManager.SETUP));
+        start.addActionListener(e -> manager.Show(UsrIntManager.SETUP));
 
         center.add(title);
         center.add(Box.createRigidArea(new Dimension(0, 10)));

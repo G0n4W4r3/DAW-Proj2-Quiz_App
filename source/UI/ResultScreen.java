@@ -1,5 +1,8 @@
 package UI;
 
+import classes.QuizEngine;
+
+import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -10,34 +13,53 @@ import java.awt.Component;
 import java.awt.Dimension;
 
 public class ResultScreen extends BaseInterface {
-    public ResultScreen(UserInterfaceManager manager) {
+
+    public static final String TEXT_TITLE = "Resultat";
+    public static final String TEXT_PLAY_AGAIN = "Tornar a jugar";
+    public static final String TEXT_SEE_STATS = "Veure Estadístiques";
+    public static final String TEXT_SUMMARY = "<html><div style='text-align:center;'>%s<br>Correctes: %d  Incorrectes: %d</div></html>";
+
+    private final JLabel messageLabel;
+
+    public ResultScreen(UsrIntManager manager) {
         super(manager);
 
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
         center.setBackground(Theme.VISIT_BG);
-        center.setBorder(javax.swing.BorderFactory.createEmptyBorder(70, 40, 40, 40));
+        center.setBorder(BorderFactory.createEmptyBorder(60, 40, 40, 40));
 
-        JLabel title = UIFactory.Title("Resultat");
+        JLabel title = UsrIntFactory.Title(TEXT_TITLE);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel subtitle = UIFactory.Subtitle("Aquí veuràs la teva puntuació");
-        subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
+        messageLabel = UsrIntFactory.Subtitle(" ");
+        messageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton next = UIFactory.PrimaryButton("Veure Estadístiques");
-        next.setAlignmentX(Component.CENTER_ALIGNMENT);
-        next.addActionListener(e -> manager.Show(UserInterfaceManager.STATS));
+        JButton playAgain = UsrIntFactory.PrimaryButton(TEXT_PLAY_AGAIN);
+        playAgain.setAlignmentX(Component.CENTER_ALIGNMENT);
+        playAgain.addActionListener(e -> manager.Show(UsrIntManager.SETUP));
+
+        JButton seeStats = UsrIntFactory.SecondaryButton(TEXT_SEE_STATS);
+        seeStats.setAlignmentX(Component.CENTER_ALIGNMENT);
+        seeStats.addActionListener(e -> manager.Show(UsrIntManager.STATS));
 
         center.add(title);
+        center.add(Box.createRigidArea(new Dimension(0, 20)));
+        center.add(messageLabel);
+        center.add(Box.createRigidArea(new Dimension(0, 30)));
+        center.add(playAgain);
         center.add(Box.createRigidArea(new Dimension(0, 10)));
-        center.add(subtitle);
-        center.add(Box.createRigidArea(new Dimension(0, 36)));
-        center.add(next);
+        center.add(seeStats);
 
         add(center, BorderLayout.CENTER);
     }
 
     @Override
     public void onShow() {
+        QuizEngine engine = manager.GetEngine();
+        messageLabel.setText(String.format(TEXT_SUMMARY,
+                engine.GetResultMessage(),
+                engine.GetCorrectCount(),
+                engine.GetIncorrectCount()));
     }
 }

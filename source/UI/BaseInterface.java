@@ -4,9 +4,9 @@ import javax.swing.JPanel;
 import java.awt.BorderLayout;
 
 public abstract class BaseInterface extends JPanel {
-    protected UserInterfaceManager manager;
+    protected UsrIntManager manager;
 
-    public BaseInterface(UserInterfaceManager manager) {
+    public BaseInterface(UsrIntManager manager) {
         this.manager = manager;
         setLayout(new BorderLayout());
         setBackground(Theme.VISIT_BG);

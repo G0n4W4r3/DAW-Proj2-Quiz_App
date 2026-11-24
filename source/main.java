@@ -1,6 +1,6 @@
 import classes.QuizEngine;
 import UI.Theme;
-import UI.UserInterfaceManager;
+import UI.UsrIntManager;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
@@ -13,7 +13,7 @@ class main {
 
         SwingUtilities.invokeLater(() -> {
             QuizEngine quiz = new QuizEngine();
-            new UserInterfaceManager(quiz);
+            new UsrIntManager(quiz);
         });
     }
 }

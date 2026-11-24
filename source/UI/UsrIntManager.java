@@ -8,7 +8,7 @@ import java.awt.Dimension;
 import java.util.HashMap;
 import java.util.Map;
 
-public class UserInterfaceManager {
+public class UsrIntManager {
     public static final String WELCOME = "welcome";
     public static final String SETUP   = "setup";
     public static final String QUIZ    = "quiz";
@@ -21,7 +21,7 @@ public class UserInterfaceManager {
     private final Map<String, BaseInterface> screens;
     private final QuizEngine engine;
 
-    public UserInterfaceManager(QuizEngine engine) {
+    public UsrIntManager(QuizEngine engine) {
         this.engine = engine;
         this.screens = new HashMap<>();
         this.cardLayout = new CardLayout();

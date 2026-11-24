@@ -1,8 +1,177 @@
 package classes;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class QuizEngine {
-    private QuestionBank questionBank;
-    public QuizEngine(){
-        questionBank = new QuestionBank();
+
+    private static final int MAX_CONSECUTIVE_ERRORS = 3;
+    private static final int STREAK_BONUS_THRESHOLD = 3;
+    private static final int STREAK_BONUS_POINTS = 5;
+
+    public static final String TEXT_RESULT_PERFECT = "Perfecte! Ets un expert en mascotes!";
+    public static final String TEXT_RESULT_HIGH = "Molt bé! Tens un gran coneixement sobre mascotes.";
+    public static final String TEXT_RESULT_MID = "No està malament! Encara pots aprendre més.";
+    public static final String TEXT_RESULT_LOW = "Cal practicar més! Les mascotes necessiten cura i atenció.";
+    public static final String TEXT_RESULT_FORMAT = "%s (%.2f%% d'encerts)";
+    public static final String TEXT_STATS_EMPTY = "Encara no has jugat cap partida.";
+    public static final String TEXT_STATS_ROW = "Usuari: %s | Data: %s | Correctes: %d | Incorrectes: %d | Categoria: %s<br>";
+
+    private final QuestionBank questionBank;
+    private final List<GameRecord> history;
+
+    private String username;
+    private String category;
+    private List<Question> session;
+    private int index;
+    private int correctCount;
+    private int incorrectCount;
+    private int consecutiveErrors;
+    private int streak;
+    private int bonusPoints;
+    private boolean gameOver;
+
+    public QuizEngine() {
+        this.questionBank = new QuestionBank();
+        this.history = new ArrayList<>();
+    }
+
+    public QuestionBank GetQuestionBank() {
+        return questionBank;
+    }
+
+    public List<GameRecord> GetHistory() {
+        return history;
+    }
+
+    public void StartGame(String username, String category, int amount) {
+        this.username = username;
+        this.category = category;
+        this.session = questionBank.GetRandomQuestions(category, amount);
+        this.index = 0;
+        this.correctCount = 0;
+        this.incorrectCount = 0;
+        this.consecutiveErrors = 0;
+        this.streak = 0;
+        this.bonusPoints = 0;
+        this.gameOver = false;
+    }
+
+    public Question GetCurrentQuestion() {
+        return (session != null && index < session.size()) ? session.get(index) : null;
+    }
+
+    public int GetIndex() {
+        return index;
+    }
+
+    public int GetTotal() {
+        return session == null ? 0 : session.size();
+    }
+
+    public int GetCorrectCount() {
+        return correctCount;
+    }
+
+    public int GetIncorrectCount() {
+        return incorrectCount;
+    }
+
+    public int GetStreak() {
+        return streak;
+    }
+
+    public int GetBonusPoints() {
+        return bonusPoints;
+    }
+
+    public boolean IsGameOver() {
+        return gameOver;
+    }
+
+    public String GetUsername() {
+        return username;
+    }
+
+    public String GetCategory() {
+        return category;
+    }
+
+    public boolean SubmitAnswer(int answerIndex) {
+        if (gameOver) {
+            return false;
+        }
+        Question q = GetCurrentQuestion();
+        Answer[] answers = q.GetAnswers();
+        if (answerIndex < 0 || answerIndex >= answers.length) {
+            return false;
+        }
+        boolean isCorrect = answers[answerIndex].GetIsCorrect();
+        if (isCorrect) {
+            correctCount++;
+            streak++;
+            if (streak >= STREAK_BONUS_THRESHOLD) {
+                bonusPoints += STREAK_BONUS_POINTS;
+            }
+            consecutiveErrors = 0;
+        } else {
+            incorrectCount++;
+            consecutiveErrors++;
+            streak = 0;
+            if (consecutiveErrors >= MAX_CONSECUTIVE_ERRORS) {
+                gameOver = true;
+            }
+        }
+        return isCorrect;
+    }
+
+    public boolean Advance() {
+        index++;
+        return index < session.size() && !gameOver;
+    }
+
+    public boolean IsFinished() {
+        return gameOver || index >= session.size();
+    }
+
+    public double GetPercentage() {
+        int total = correctCount + incorrectCount;
+        return total == 0 ? 0 : (correctCount * 100.0) / total;
+    }
+
+    public String GetResultMessage() {
+        double pct = GetPercentage();
+        String msg;
+        if (pct == 100.0) {
+            msg = TEXT_RESULT_PERFECT;
+        } else if (pct >= 67.0) {
+            msg = TEXT_RESULT_HIGH;
+        } else if (pct >= 34.0) {
+            msg = TEXT_RESULT_MID;
+        } else {
+            msg = TEXT_RESULT_LOW;
+        }
+        return String.format(TEXT_RESULT_FORMAT, msg, pct);
+    }
+
+    public void SaveRecord() {
+        history.add(new GameRecord(username, correctCount, incorrectCount, category));
+    }
+
+    public String GetStatsText() {
+        if (history.isEmpty()) {
+            return TEXT_STATS_EMPTY;
+        }
+        StringBuilder sb = new StringBuilder("<html>");
+        for (GameRecord r : history) {
+            sb.append(String.format(TEXT_STATS_ROW,
+                    r.GetUsername(),
+                    r.GetFormattedDate(),
+                    r.GetCorrect(),
+                    r.GetIncorrect(),
+                    r.GetCategory()));
+        }
+        sb.append("</html>");
+        return sb.toString();
     }
 }

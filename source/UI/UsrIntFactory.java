@@ -8,7 +8,7 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 
-public final class UIFactory {
+public final class UsrIntFactory {
     public static JButton PrimaryButton(String text) {
         return StyledButton(text, Theme.SPECIAL_DARK_BLUE, Theme.SIMPLE_WHITE,
                 Theme.SPECIAL_DARK_BLUE.darker());
