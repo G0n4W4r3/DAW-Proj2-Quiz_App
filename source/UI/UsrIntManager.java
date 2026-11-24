@@ -10,10 +10,10 @@ import java.util.Map;
 
 public class UsrIntManager {
     public static final String WELCOME = "welcome";
-    public static final String SETUP   = "setup";
-    public static final String QUIZ    = "quiz";
-    public static final String RESULT  = "result";
-    public static final String STATS   = "stats";
+    public static final String SETUP = "setup";
+    public static final String QUIZ = "quiz";
+    public static final String RESULT = "result";
+    public static final String STATS = "stats";
 
     private final JFrame frame;
     private final JPanel container;
@@ -28,10 +28,10 @@ public class UsrIntManager {
         this.container = new JPanel(cardLayout);
 
         RegisterScreen(WELCOME, new ScreenWelcome(this));
-        RegisterScreen(SETUP,   new ScreenSetup(this));
-        RegisterScreen(QUIZ,    new ScreenQuiz(this));
-        RegisterScreen(RESULT,  new ScreenResults(this));
-        RegisterScreen(STATS,   new ScreenStats(this));
+        RegisterScreen(SETUP, new ScreenSetup(this));
+        RegisterScreen(QUIZ, new ScreenQuiz(this));
+        RegisterScreen(RESULT, new ScreenResults(this));
+        RegisterScreen(STATS, new ScreenStats(this));
 
         frame = new JFrame("Pet Quiz");
         frame.setContentPane(container);

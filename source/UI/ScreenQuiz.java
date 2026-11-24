@@ -47,11 +47,11 @@ public class ScreenQuiz extends ScreenBase {
         feedbackLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         answerButtons = new JButton[3];
-        for (int i = 0; i < answerButtons.length; i++) {
-            final int idx = i;
-            answerButtons[i] = UsrIntFactory.OutlineButton(" ");
-            answerButtons[i].setAlignmentX(Component.CENTER_ALIGNMENT);
-            answerButtons[i].addActionListener(e -> OnAnswerClick(idx));
+        for (int iter = 0; iter < answerButtons.length; iter++) {
+            final int idx = iter;
+            answerButtons[iter] = UsrIntFactory.OutlineButton(" ");
+            answerButtons[iter].setAlignmentX(Component.CENTER_ALIGNMENT);
+            answerButtons[iter].addActionListener(e -> OnAnswerClick(idx));
         }
 
         center.add(progressLabel);
@@ -75,21 +75,21 @@ public class ScreenQuiz extends ScreenBase {
 
     private void RenderCurrentQuestion() {
         QuizEngine engine = manager.GetEngine();
-        Question q = engine.GetCurrentQuestion();
-        if (q == null) {
+        Question currentQuestion = engine.GetCurrentQuestion();
+        if (currentQuestion == null) {
             FinishGame();
             return;
         }
 
         progressLabel.setText(String.format(TEXT_PROGRESS,
                 engine.GetIndex() + 1, engine.GetTotal(), engine.GetStreak()));
-        questionLabel.setText(String.format(TEXT_QUESTION_WRAP, q.GetContent()));
+        questionLabel.setText(String.format(TEXT_QUESTION_WRAP, currentQuestion.GetContent()));
         feedbackLabel.setText(" ");
 
-        Answer[] answers = q.GetAnswers();
-        for (int i = 0; i < answerButtons.length; i++) {
-            answerButtons[i].setText(answers[i].GetAnswerContent());
-            answerButtons[i].setEnabled(true);
+        Answer[] answers = currentQuestion.GetAnswers();
+        for (int iter = 0; iter < answerButtons.length; iter++) {
+            answerButtons[iter].setText(answers[iter].GetAnswerContent());
+            answerButtons[iter].setEnabled(true);
         }
     }
 
@@ -98,8 +98,8 @@ public class ScreenQuiz extends ScreenBase {
         boolean correct = engine.SubmitAnswer(idx);
 
         feedbackLabel.setText(correct ? TEXT_CORRECT : TEXT_INCORRECT);
-        for (JButton b : answerButtons) {
-            b.setEnabled(false);
+        for (JButton answerbuttton : answerButtons) {
+            answerbuttton.setEnabled(false);
         }
 
         Timer timer = new Timer(FEEDBACK_DELAY_MS, e -> {

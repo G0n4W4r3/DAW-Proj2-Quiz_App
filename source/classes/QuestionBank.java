@@ -20,8 +20,8 @@ public class QuestionBank {
     public QuestionBank() {
         try {
             this.questions = ParseQuestions(ReadFile(DEFAULT_PATH));
-        } catch (IOException e) {
-            throw new IllegalStateException("Unable to load JSON for Question Bank... ", e);
+        } catch (IOException exception) {
+            throw new IllegalStateException("Unable to load JSON for Question Bank... ", exception);
         }
     }
 
@@ -33,8 +33,8 @@ public class QuestionBank {
     private Question[] ParseQuestions(String jsonString) {
         JSONArray array = new JSONArray(jsonString);
         Question[] result = new Question[array.length()];
-        for (int i = 0; i < array.length(); i++) {
-            result[i] = ParseQuestion(array.getJSONObject(i));
+        for (int iter = 0; iter < array.length(); iter++) {
+            result[iter] = ParseQuestion(array.getJSONObject(iter));
         }
         return result;
     }
@@ -55,8 +55,8 @@ public class QuestionBank {
 
     public List<String> GetCategories() {
         Set<String> set = new LinkedHashSet<>();
-        for (Question q : questions) {
-            set.add(q.GetCategory());
+        for (Question question : questions) {
+            set.add(question.GetCategory());
         }
         return new ArrayList<>(set);
     }
@@ -73,9 +73,9 @@ public class QuestionBank {
 
     public List<Question> GetRandomQuestions(String category, int amount) {
         List<Question> pool = new ArrayList<>();
-        for (Question q : questions) {
-            if (q.GetCategory().equalsIgnoreCase(category)) {
-                pool.add(q);
+        for (Question question : questions) {
+            if (question.GetCategory().equalsIgnoreCase(category)) {
+                pool.add(question);
             }
         }
         if (pool.size() < amount) {

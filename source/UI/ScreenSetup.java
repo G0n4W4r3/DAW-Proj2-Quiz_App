@@ -113,8 +113,8 @@ public class ScreenSetup extends ScreenBase {
         QuizEngine engine = manager.GetEngine();
         List<String> categories = engine.GetQuestionBank().GetCategories();
         categoryBox.removeAllItems();
-        for (String c : categories) {
-            categoryBox.addItem(c);
+        for (String category : categories) {
+            categoryBox.addItem(category);
         }
         errorLabel.setText(" ");
     }

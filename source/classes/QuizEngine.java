@@ -140,18 +140,18 @@ public class QuizEngine {
     }
 
     public String GetResultMessage() {
-        double pct = GetPercentage();
-        String msg;
-        if (pct == 100.0) {
-            msg = TEXT_RESULT_PERFECT;
-        } else if (pct >= 67.0) {
-            msg = TEXT_RESULT_HIGH;
-        } else if (pct >= 34.0) {
-            msg = TEXT_RESULT_MID;
+        double percentage = GetPercentage();
+        String messageToShow;
+        if (percentage == 100.0) {
+            messageToShow = TEXT_RESULT_PERFECT;
+        } else if (percentage >= 67.0) {
+            messageToShow = TEXT_RESULT_HIGH;
+        } else if (percentage >= 34.0) {
+            messageToShow = TEXT_RESULT_MID;
         } else {
-            msg = TEXT_RESULT_LOW;
+            messageToShow = TEXT_RESULT_LOW;
         }
-        return String.format(TEXT_RESULT_FORMAT, msg, pct);
+        return String.format(TEXT_RESULT_FORMAT, messageToShow, percentage);
     }
 
     public void SaveRecord() {
@@ -162,16 +162,17 @@ public class QuizEngine {
         if (history.isEmpty()) {
             return TEXT_STATS_EMPTY;
         }
-        StringBuilder sb = new StringBuilder("<html>");
-        for (GameRecord r : history) {
-            sb.append(String.format(TEXT_STATS_ROW,
-                    r.GetUsername(),
-                    r.GetFormattedDate(),
-                    r.GetCorrect(),
-                    r.GetIncorrect(),
-                    r.GetCategory()));
+        //TODO: I MIGHT DO A WRINTING IN JSON SAVEFILE SYSTEM AND USE ANOTHER THING DIFFERENT TO STRINGBUILDER
+        StringBuilder builtString = new StringBuilder("<html>");
+        for (GameRecord record : history) {
+            builtString.append(String.format(TEXT_STATS_ROW,
+                    record.GetUsername(),
+                    record.GetFormattedDate(),
+                    record.GetCorrect(),
+                    record.GetIncorrect(),
+                    record.GetCategory()));
         }
-        sb.append("</html>");
-        return sb.toString();
+        builtString.append("</html>");
+        return builtString.toString();
     }
 }
