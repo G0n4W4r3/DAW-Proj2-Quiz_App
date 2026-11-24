@@ -14,7 +14,7 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 
-public class StatsScreen extends BaseInterface {
+public class ScreenStats extends ScreenBase {
 
     public static final String TEXT_TITLE = "Estadístiques";
     public static final String TEXT_EXIT = "Sortir";
@@ -22,12 +22,12 @@ public class StatsScreen extends BaseInterface {
 
     private final JTextPane statsPane;
 
-    public StatsScreen(UsrIntManager manager) {
+    public ScreenStats(UsrIntManager manager) {
         super(manager);
 
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        center.setBackground(Theme.VISIT_BG);
+        center.setBackground(ThemeStyle.VISIT_BG);
         center.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
 
         JLabel title = UsrIntFactory.Title(TEXT_TITLE);
@@ -36,17 +36,17 @@ public class StatsScreen extends BaseInterface {
         statsPane = new JTextPane();
         statsPane.setContentType("text/html");
         statsPane.setEditable(false);
-        statsPane.setBackground(Theme.VISIT_BG);
+        statsPane.setBackground(ThemeStyle.VISIT_BG);
         statsPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JScrollPane scroll = new JScrollPane(statsPane);
         scroll.setPreferredSize(new Dimension(600, 250));
         scroll.setAlignmentX(Component.CENTER_ALIGNMENT);
-        scroll.setBorder(BorderFactory.createLineBorder(Theme.TABLE_BORDER, 1, true));
+        scroll.setBorder(BorderFactory.createLineBorder(ThemeStyle.TABLE_BORDER, 1, true));
 
         JPanel buttonsPanel = new JPanel();
         buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
-        buttonsPanel.setBackground(Theme.VISIT_BG);
+        buttonsPanel.setBackground(ThemeStyle.VISIT_BG);
         buttonsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         JButton playAgain = UsrIntFactory.PrimaryButton(TEXT_PLAY_AGAIN);

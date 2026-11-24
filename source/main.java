@@ -1,16 +1,9 @@
 import classes.QuizEngine;
-import UI.Theme;
 import UI.UsrIntManager;
 import javax.swing.SwingUtilities;
-import javax.swing.UIManager;
 
 class main {
     public static void main() {
-        UIManager.put("Panel.background", Theme.VISIT_BG);
-        UIManager.put("Label.foreground", Theme.SIMPLE_DARK_GRAY);
-        UIManager.put("Label.font", Theme.FONT_BODY);
-        UIManager.put("Button.font", Theme.FONT_BUTTON);
-
         SwingUtilities.invokeLater(() -> {
             QuizEngine quiz = new QuizEngine();
             new UsrIntManager(quiz);

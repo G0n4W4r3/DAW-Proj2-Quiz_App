@@ -15,7 +15,7 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 
-public class QuizScreen extends BaseInterface {
+public class ScreenQuiz extends ScreenBase {
 
     public static final String TEXT_PROGRESS = "Pregunta %d/%d  |  Racha: %d";
     public static final String TEXT_CORRECT = "Correcte!";
@@ -29,12 +29,12 @@ public class QuizScreen extends BaseInterface {
     private final JLabel feedbackLabel;
     private final JButton[] answerButtons;
 
-    public QuizScreen(UsrIntManager manager) {
+    public ScreenQuiz(UsrIntManager manager) {
         super(manager);
 
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        center.setBackground(Theme.VISIT_BG);
+        center.setBackground(ThemeStyle.VISIT_BG);
         center.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
 
         progressLabel = UsrIntFactory.Subtitle(" ");

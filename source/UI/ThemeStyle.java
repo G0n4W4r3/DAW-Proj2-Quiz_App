@@ -5,7 +5,7 @@ import java.awt.Font;
 import java.awt.GraphicsEnvironment;
 import java.io.InputStream;
 
-public final class Theme {
+public final class ThemeStyle {
 
     public static final Color SPECIAL_DARK_BLUE   = Color.decode("#447f87");
     public static final Color BACK_DARKER_BROWN   = Color.decode("#b5915b");
@@ -24,9 +24,9 @@ public final class Theme {
     public static final Color VISIT_BG      = Color.decode("#fdfaf6");
     public static final Color VISIT_ID_TEXT = Color.decode("#888888");
 
-    private static final Font ABEL_BASE         = LoadFont("/assets/Abel-Regular.ttf");
-    private static final Font INDIE_FLOWER_BASE = LoadFont("/assets/IndieFlower-Regular.ttf");
-    private static final Font PATRICK_HAND_BASE = LoadFont("/assets/PatrickHand-Regular.ttf");
+    private static final Font ABEL_BASE         = LoadFont("/assets/font-Abel.ttf");
+    private static final Font INDIE_FLOWER_BASE = LoadFont("/assets/font-Indie_Flower.ttf");
+    private static final Font PATRICK_HAND_BASE = LoadFont("/assets/font-Patrick_Hand.ttf");
 
     public static final Font FONT_TITLE  = PATRICK_HAND_BASE.deriveFont(Font.BOLD, 28f);
     public static final Font FONT_SUB    = INDIE_FLOWER_BASE.deriveFont(Font.PLAIN, 24f);
@@ -34,7 +34,7 @@ public final class Theme {
     public static final Font FONT_BUTTON = ABEL_BASE.deriveFont(Font.BOLD, 15f);
 
     private static Font LoadFont(String path) {
-        try (InputStream is = Theme.class.getResourceAsStream(path)) {
+        try (InputStream is = ThemeStyle.class.getResourceAsStream(path)) {
             if (is == null) {
                 System.err.println("[Theme] Font not found in classpath: " + path);
                 return new Font("SansSerif", Font.PLAIN, 12);

@@ -18,7 +18,7 @@ public class UsrIntManager {
     private final JFrame frame;
     private final JPanel container;
     private final CardLayout cardLayout;
-    private final Map<String, BaseInterface> screens;
+    private final Map<String, ScreenBase> screens;
     private final QuizEngine engine;
 
     public UsrIntManager(QuizEngine engine) {
@@ -27,11 +27,11 @@ public class UsrIntManager {
         this.cardLayout = new CardLayout();
         this.container = new JPanel(cardLayout);
 
-        RegisterScreen(WELCOME, new WelcomeScreen(this));
-        RegisterScreen(SETUP,   new SetupScreen(this));
-        RegisterScreen(QUIZ,    new QuizScreen(this));
-        RegisterScreen(RESULT,  new ResultScreen(this));
-        RegisterScreen(STATS,   new StatsScreen(this));
+        RegisterScreen(WELCOME, new ScreenWelcome(this));
+        RegisterScreen(SETUP,   new ScreenSetup(this));
+        RegisterScreen(QUIZ,    new ScreenQuiz(this));
+        RegisterScreen(RESULT,  new ScreenResults(this));
+        RegisterScreen(STATS,   new ScreenStats(this));
 
         frame = new JFrame("Pet Quiz");
         frame.setContentPane(container);
@@ -44,13 +44,13 @@ public class UsrIntManager {
         Show(WELCOME);
     }
 
-    private void RegisterScreen(String name, BaseInterface screen) {
+    private void RegisterScreen(String name, ScreenBase screen) {
         screens.put(name, screen);
         container.add(screen, name);
     }
 
     public void Show(String name) {
-        BaseInterface screen = screens.get(name);
+        ScreenBase screen = screens.get(name);
         screen.onShow();
         cardLayout.show(container, name);
     }

@@ -18,7 +18,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.util.List;
 
-public class SetupScreen extends BaseInterface {
+public class ScreenSetup extends ScreenBase {
 
     public static final String TEXT_TITLE = "Configuració";
     public static final String TEXT_USERNAME_LABEL = "Nom d'usuari:";
@@ -36,12 +36,12 @@ public class SetupScreen extends BaseInterface {
     private final JSpinner amountSpinner;
     private final JLabel errorLabel;
 
-    public SetupScreen(UsrIntManager manager) {
+    public ScreenSetup(UsrIntManager manager) {
         super(manager);
 
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        center.setBackground(Theme.VISIT_BG);
+        center.setBackground(ThemeStyle.VISIT_BG);
         center.setBorder(BorderFactory.createEmptyBorder(50, 40, 40, 40));
 
         JLabel title = UsrIntFactory.Title(TEXT_TITLE);

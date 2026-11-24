@@ -9,13 +9,13 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 
-public class WelcomeScreen extends BaseInterface {
-    public WelcomeScreen(UsrIntManager manager) {
+public class ScreenWelcome extends ScreenBase {
+    public ScreenWelcome(UsrIntManager manager) {
         super(manager);
 
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        center.setBackground(Theme.VISIT_BG);
+        center.setBackground(ThemeStyle.VISIT_BG);
         center.setBorder(javax.swing.BorderFactory.createEmptyBorder(70, 40, 40, 40));
 
         JLabel title = UsrIntFactory.Title("Pet Quiz");

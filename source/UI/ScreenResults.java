@@ -12,7 +12,7 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 
-public class ResultScreen extends BaseInterface {
+public class ScreenResults extends ScreenBase {
 
     public static final String TEXT_TITLE = "Resultat";
     public static final String TEXT_PLAY_AGAIN = "Tornar a jugar";
@@ -21,12 +21,12 @@ public class ResultScreen extends BaseInterface {
 
     private final JLabel messageLabel;
 
-    public ResultScreen(UsrIntManager manager) {
+    public ScreenResults(UsrIntManager manager) {
         super(manager);
 
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        center.setBackground(Theme.VISIT_BG);
+        center.setBackground(ThemeStyle.VISIT_BG);
         center.setBorder(BorderFactory.createEmptyBorder(60, 40, 40, 40));
 
         JLabel title = UsrIntFactory.Title(TEXT_TITLE);
