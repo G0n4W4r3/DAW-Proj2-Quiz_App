@@ -19,7 +19,7 @@ public final class UIFactory {
                 Theme.BACK_DARKER_BROWN.darker());
     }
 
-    public static JButton outlineButton(String text) {
+    public static JButton OutlineButton(String text) {
         JButton b = new JButton(text);
         b.setFont(Theme.FONT_BUTTON);
         b.setForeground(Theme.SPECIAL_DARK_BLUE);

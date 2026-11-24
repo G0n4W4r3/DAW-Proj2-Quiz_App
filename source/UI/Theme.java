@@ -2,8 +2,11 @@ package UI;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.GraphicsEnvironment;
+import java.io.InputStream;
 
 public final class Theme {
+
     public static final Color SPECIAL_DARK_BLUE   = Color.decode("#447f87");
     public static final Color BACK_DARKER_BROWN   = Color.decode("#b5915b");
     public static final Color BACK_BRIGHTER_BROWN = Color.decode("#d9b072");
@@ -21,8 +24,27 @@ public final class Theme {
     public static final Color VISIT_BG      = Color.decode("#fdfaf6");
     public static final Color VISIT_ID_TEXT = Color.decode("#888888");
 
-    public static final Font FONT_TITLE  = new Font("SansSerif", Font.BOLD, 28);
-    public static final Font FONT_SUB    = new Font("SansSerif", Font.PLAIN, 15);
-    public static final Font FONT_BODY   = new Font("SansSerif", Font.PLAIN, 14);
-    public static final Font FONT_BUTTON = new Font("SansSerif", Font.BOLD, 15);
+    private static final Font ABEL_BASE         = LoadFont("/assets/Abel-Regular.ttf");
+    private static final Font INDIE_FLOWER_BASE = LoadFont("/assets/IndieFlower-Regular.ttf");
+    private static final Font PATRICK_HAND_BASE = LoadFont("/assets/PatrickHand-Regular.ttf");
+
+    public static final Font FONT_TITLE  = PATRICK_HAND_BASE.deriveFont(Font.BOLD, 28f);
+    public static final Font FONT_SUB    = INDIE_FLOWER_BASE.deriveFont(Font.PLAIN, 24f);
+    public static final Font FONT_BODY   = ABEL_BASE.deriveFont(Font.PLAIN, 14f);
+    public static final Font FONT_BUTTON = ABEL_BASE.deriveFont(Font.BOLD, 15f);
+
+    private static Font LoadFont(String path) {
+        try (InputStream is = Theme.class.getResourceAsStream(path)) {
+            if (is == null) {
+                System.err.println("[Theme] Font not found in classpath: " + path);
+                return new Font("SansSerif", Font.PLAIN, 12);
+            }
+            Font f = Font.createFont(Font.TRUETYPE_FONT, is);
+            GraphicsEnvironment.getLocalGraphicsEnvironment().registerFont(f);
+            return f;
+        } catch (Exception e) {
+            System.err.println("[Theme] Error loading font " + path + ": " + e.getMessage());
+            return new Font("SansSerif", Font.PLAIN, 12);
+        }
+    }
 }
