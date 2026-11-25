@@ -2,6 +2,7 @@
 # App Quiz Tinença Responsable
 
 TODO LIST:
+- Hacer 20 preguntas para cada apartado (DOING)
 - Aplicar el estilo del Manual de Identidad:
 + Botones, fondos y formas redondeados
 + Hacer que la font Abel se vea bien o si no buscar alternativa similar
@@ -20,6 +21,7 @@ TODO LIST:
 + Añadir un botón de volver a intentar en la propia partida con una confirmación por si el jugador cree que está fallando mucho
 + En QuizEngine.java estoy usando el tipo StringBuilder en GetStatsText, es necesario?
 + Hacer una limpieza de cuales son los imports que realmente necesito
++ Se debería poner un máximo de preguntas que se puedan hacer (20?)
 - Después de acabar con la App:
 + Wireframe usando el resultado como base
 + Copiar estilo en figma

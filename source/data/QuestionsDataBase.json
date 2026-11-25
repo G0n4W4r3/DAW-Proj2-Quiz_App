@@ -126,20 +126,236 @@
         }
     },
     {
-        "question": "",
-        "category": "Gats",
+        "question": "Quina és la quantitat d'aliment que ha de prendre un gos?",
+        "category": "Gossos",
                 "answers":{
             "A": {
-                "content": "",
-                "correct": true
+                "content": "Quan té de 2 a 3 mesos d'edat, 4 preses, de 3 a 6 mesos, 3 preses, de 6 mesos per endavant, 2 preses.",
+                "correct": false
             },
             "B": {
-                "content": "",
+                "content": "Per a les races mini o toy ha de ser més seguit i durant més temps.",
                 "correct": false
             },
             "C": {
-                "content": "",
+                "content": "Les altres dues són correctes...",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Com s'ha de renyar correctament un gos?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "S'hauria de corregir acompanyant-lo de manera continuada, per exposar que és el que se n'espera.",
+                "correct": true
+            },
+            "B": {
+                "content": "Un to elevat i lleugerament agressiu quan es fa alguna cosa malament és el més adequat.",
                 "correct": false
+            },
+            "C": {
+                "content": "Mai no s'ha de fer mal, però uns copets d'atenció mai no estan de més.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Si no tinc la cartilla del meu gos amb el mínim estipulat...",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "No hauria de deixar que interactuï de cap forma amb altres gossos, però no passa res amb la resta danimals.",
+                "correct": false
+            },
+            "B": {
+                "content": "És recomanable que no interactuï de manera directa amb cap animal, però compartir situacions en una distància preventiva sí és recomanable.",
+                "correct": true
+            },
+            "C": {
+                "content": "El millor és que no sortís de casa fins que no complís amb els requeriments.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Quan hauria de banyar el meu gos?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "Si és un cadell cal esperar als 3 mesos ia partir d'aquí 1 cop com a màxim al més fins que sigui adult, aleshores serà cada 1 a 3 mesos.",
+                "correct": true
+            },
+            "B": {
+                "content": "Cada 1 a 3 mesos des del naixement, per evitar infeccions.",
+                "correct": false
+            },
+            "C": {
+                "content": "No cal rentar-los llocs que ho fan ells sols, fins i tot quan desprenen olors forts.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Quant viuen els gossos?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "Depèn de la raça però la mitjana és de 10 i la mitjana més alta és de 20.",
+                "correct": true
+            },
+            "B": {
+                "content": "Depèn de la raça però la mitjana és de 15.",
+                "correct": false
+            },
+            "C": {
+                "content": "Solen viure uns 12 anys en general.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Hauria d'adquirir un llit pel meu gos?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "No, poden descansar bé a qualsevol superfície.",
+                "correct": false
+            },
+            "B": {
+                "content": "No cal, poden dormir amb mi o al sofà.",
+                "correct": false
+            },
+            "C": {
+                "content": "El millor és que tinguin el seu propi llit i que la faci servir de la manera més continuada possible.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Puc utilitzar els meus productes higiènics o de neteja quan rento el meu gos?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "De neteja no, però els higiènics no passa res.",
+                "correct": false
+            },
+            "B": {
+                "content": "No, podria provocar irritació, ressequedat o al·lèrgies.",
+                "correct": true
+            },
+            "C": {
+                "content": "És millor netejar-los només amb aigua.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Cada quant cal desparasitar el meu gos?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "Cada 15 dies quan és cadell i després cada 3 mesos.",
+                "correct": true
+            },
+            "B": {
+                "content": "Cada més des que és un cadell.",
+                "correct": false
+            },
+            "C": {
+                "content": "Cada setmana però només quan és un cadell.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Cal tallar les ungles al meu gos?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "Tallar-les pot generar malestar, l'important és que no les facin servir.",
+                "correct": false
+            },
+            "B": {
+                "content": "Es recomana tallar-les de manera consistent cada mes.",
+                "correct": false
+            },
+            "C": {
+                "content": "Cada 3 o 4 setmanes, quan les ungles sonin contra el terra.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Implica alguna cosa que el meu gos es llepi molt?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "No, és normal.",
+                "correct": false
+            },
+            "B": {
+                "content": "Principalment presència de paràsits i irritació.",
+                "correct": false
+            },
+            "C": {
+                "content": "Pot implicar al·lèrgies, paràsits, irritacions o fins i tot ansietat.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Quan un gos té excés de pes?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "Cada gos té característiques o naturaleses pròpies, no es pot determinar amb facilitat.",
+                "correct": false
+            },
+            "B": {
+                "content": "Per lo general, quan està un 10% o 20% per sobre de la mitjana de la raça.",
+                "correct": true
+            },
+            "C": {
+                "content": "Quan s'excedeix per damunt del 20% o 30%.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Quines són les malalties més comunes en un gos?",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "Dermatològiques, digestives, renals, brots, de pes i urinàries.",
+                "correct": true
+            },
+            "B": {
+                "content": "Artritis, displàsia de maluc i el·lipsi.",
+                "correct": false
+            },
+            "C": {
+                "content": "Totes dues són correctes.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "El normal amb la femta de gos és que...",
+        "category": "Gossos",
+                "answers":{
+            "A": {
+                "content": "Pot ser més liquida o dura.",
+                "correct": false
+            },
+            "B": {
+                "content": "S'enganxi a terra.",
+                "correct": false
+            },
+            "C": {
+                "content": "Tingui un color marró fosc.",
+                "correct": true
             }
         }
     },
@@ -160,5 +376,707 @@
                 "correct": false
             }
         }
-    }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "La protectora Nous Colls",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": false
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
+                "correct": false
+            }
+        }
+    },
 ]
