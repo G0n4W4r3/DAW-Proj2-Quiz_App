@@ -378,74 +378,74 @@
         }
     },
     {
-        "question": "",
+        "question": "Quant de temps viu un gat?",
         "category": "Gats",
                 "answers":{
             "A": {
-                "content": "",
+                "content": "Entre 12 i 15 anys.",
                 "correct": false
             },
             "B": {
-                "content": "",
+                "content": "Amb les cures adequades pot viure més de 20 anys.",
                 "correct": false
             },
             "C": {
-                "content": "",
+                "content": "Les altres dues són correctes.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Tenen els gats aliments tòxics?",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "No, no són com els gossos en aquest aspecte.",
+                "correct": false
+            },
+            "B": {
+                "content": "Si, per exemple, la xocolata, la ceba o l'all.",
+                "correct": true
+            },
+            "C": {
+                "content": "Sí, com el salmó i alguns llegums.",
                 "correct": false
             }
         }
     },
     {
-        "question": "",
+        "question": "Cal interactuar amb els gats d'alguna manera?",
         "category": "Gats",
                 "answers":{
             "A": {
-                "content": "",
-                "correct": false
+                "content": "Sí, és molt positiu que juguin amb el seu acompanyant humà.",
+                "correct": true
             },
             "B": {
-                "content": "",
+                "content": "No, són animals molt independents.",
                 "correct": false
             },
             "C": {
-                "content": "",
+                "content": "Sí, fins i tot quan sembla que necessita un temps de solitud.",
                 "correct": false
             }
         }
     },
     {
-        "question": "",
+        "question": "Cal netejar làrea dun gat?",
         "category": "Gats",
                 "answers":{
             "A": {
-                "content": "",
+                "content": "Només amb la caixa de sorra ja val.",
                 "correct": false
             },
             "B": {
-                "content": "",
+                "content": "No cal netejar cap dels espais propis del gat.",
                 "correct": false
             },
             "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
+                "content": "Netejar la caixa de sorra, el seu espai de joc i de descans és molt positiu.",
+                "correct": true
             }
         }
     },
