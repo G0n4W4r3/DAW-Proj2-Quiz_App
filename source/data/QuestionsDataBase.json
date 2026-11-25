@@ -35,7 +35,7 @@
             }
         }
     },
-        {
+    {
         "question": "Els gossos no porten bé la solitud perllongada.",
         "category": "Gossos",
         "answers":{
@@ -49,6 +49,96 @@
             },
             "C": {
                 "content": "Depèn de la raça però en general és fals.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Els gossos no requereixen cap entrenament.",
+        "category": "Gossos",
+        "answers":{
+            "A": {
+                "content": "Veritable, a les protectores es tenen tots els animals perfectament entrenats.",
+                "correct": false
+            },
+            "B": {
+                "content": "Depèn de la raça, però en general no cal.",
+                "correct": false
+            },
+            "C": {
+                "content": "Fals, tothom requereix uns mínims d'entrenament.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Què és la regla del 3-3-3?",
+        "category": "Gossos",
+        "answers":{
+            "A": {
+                "content": "Després d'adoptar: 3 dies espantat, 3 setmanes deixant-se anar i finalment als 3 mesos ja és part de la família.",
+                "correct": true
+            },
+            "B": {
+                "content": "Al dia a dia: 3 hores de migdiada, 3 de joc o passeig i 3 de migdiada una altra vegada.",
+                "correct": false
+            },
+            "C": {
+                "content": "A l'hora d'alimentar-los: 3 dies de menjar basat en carn, 3 dies de menjar basat en peixos i 3 dies de menjar de cereals.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Són les rutines una cosa important en la adopció d'un gos?",
+        "category": "Gossos",
+        "answers":{
+            "A": {
+                "content": "Les rutines podrien angoixar si s'apliquen massa aviat.",
+                "correct": false
+            },
+            "B": {
+                "content": "S'haurien d'intentar aplicar des del primer dia.",
+                "correct": true
+            },
+            "C": {
+                "content": "Els gossos es poden adaptar molt ràpidament, per tant no és tan necessari.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Necessita un gos algun tipus de paperassa?",
+        "category": "Gossos",
+        "answers":{
+            "A": {
+                "content": "Sí, alguna cartilla amb la informació sobre la vacunació, el microxip i altres qüestions sanitàries.",
+                "correct": false
+            },
+            "B": {
+                "content": "És clar, una assegurança de responsabilitat civil que cobreixi danys i llicències en cas de ser una raça potencialment perillosa.",
+                "correct": false
+            },
+            "C": {
+                "content": "Les altres dues són correctes...",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "",
+                "correct": true
+            },
+            "B": {
+                "content": "",
+                "correct": false
+            },
+            "C": {
+                "content": "",
                 "correct": false
             }
         }

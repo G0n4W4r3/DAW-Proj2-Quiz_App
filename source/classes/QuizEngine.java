@@ -162,7 +162,6 @@ public class QuizEngine {
         if (history.isEmpty()) {
             return TEXT_STATS_EMPTY;
         }
-        //TODO: I MIGHT DO A WRINTING IN JSON SAVEFILE SYSTEM AND USE ANOTHER THING DIFFERENT TO STRINGBUILDER
         StringBuilder builtString = new StringBuilder("<html>");
         for (GameRecord record : history) {
             builtString.append(String.format(TEXT_STATS_ROW,
