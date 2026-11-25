@@ -21,7 +21,8 @@ TODO LIST:
 + Añadir un botón de volver a intentar en la propia partida con una confirmación por si el jugador cree que está fallando mucho
 + En QuizEngine.java estoy usando el tipo StringBuilder en GetStatsText, es necesario?
 + Hacer una limpieza de cuales son los imports que realmente necesito
-+ Se debería poner un máximo de preguntas que se puedan hacer (20?)
++ Se debería poner un máximo de preguntas que se puedan hacer (20? repetir cuando no queden más?)
++ Se podría mostrar cual era la correcta de verdad y cual era la falsa en el tiempo de entre preguntas.
 - Después de acabar con la App:
 + Wireframe usando el resultado como base
 + Copiar estilo en figma

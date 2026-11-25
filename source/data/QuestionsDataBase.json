@@ -450,6 +450,168 @@
         }
     },
     {
+        "question": "Que el meu gat mauli molt és un problema?",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "Els gats miollen per comunicar-se, expressar gana o fins i tot demanar atenció, no ha de ser una cosa greu.",
+                "correct": false
+            },
+            "B": {
+                "content": "De vegades, un comportament excessiu pot indicar estrès o problemes de salut.",
+                "correct": false
+            },
+            "C": {
+                "content": "Les altres dues respostes són correctes.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Com puc detectar si el meu gat està malalt?",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "És difícil de detectar i no sol passar sovint.",
+                "correct": false
+            },
+            "B": {
+                "content": "Es poden detectar canvis en el seu comportament i en símptomes digestius i nasals.",
+                "correct": true
+            },
+            "C": {
+                "content": "Si actua de forma molt efectiva o juga més del normal o mostra molta gana.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "El millor regal per a un gat és un bon plat de llet.",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "Fals, hi ha molts gats amb intoleràncies com la lactosa.",
+                "correct": true
+            },
+            "B": {
+                "content": "Fals, és molt millor un peluix de ratolí.",
+                "correct": false
+            },
+            "C": {
+                "content": "Veritable, és l'aliment que més els posa de bon humor.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Quantes vegades he de banyar el meu gat?",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "Cada 4 mesos o quan els cabells sembli descurats.",
+                "correct": false
+            },
+            "B": {
+                "content": "Es recomana un cop l'any.",
+                "correct": true
+            },
+            "C": {
+                "content": "No cal rentar-lo, es llepen i amb això n'hi ha prou.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Què pot provocar l'avorriment en un gat?",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "És un procés natural i pel que han de passar tots els gats.",
+                "correct": false
+            },
+            "B": {
+                "content": "Pot degenerar en ganes d'estar sempre cridant l'atenció del seu amo.",
+                "correct": false
+            },
+            "C": {
+                "content": "Pot generar trastorns de comportament.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Quina és la millor manera de tallar les ungles a un gat?",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "Amb una joguina o moble estil rascador.",
+                "correct": true
+            },
+            "B": {
+                "content": "Amb un tallaungles, sempre que sigui sense donar-li recompenses després.",
+                "correct": false
+            },
+            "C": {
+                "content": "Les altres dues són correctes.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Quan un gat rasca al voltant del seu bol de menjar...",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "Significa que té més gana.",
+                "correct": false
+            },
+            "B": {
+                "content": "Significa que està saciat.",
+                "correct": true
+            },
+            "C": {
+                "content": "Significa que li agrada molt el bol.",
+                "correct": false
+            }
+        }
+    },
+    {
+        "question": "Quin tipus dalimentació és preferible per a un gat?",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "L'enllaunada, com les sardines, ja que n'és la favorita.",
+                "correct": false
+            },
+            "B": {
+                "content": "La casolana, ja que compta amb nutrients de debò.",
+                "correct": false
+            },
+            "C": {
+                "content": "De tipus industrial, perquè ha estat provada.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "L'esterilització provoca obesitat.",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "Mentida, no hi té res a veure.",
+                "correct": false
+            },
+            "B": {
+                "content": "Veritable, ja que quan se'ls esterilitza se'ls administra una vacuna que canvia el seu comportament.",
+                "correct": false
+            },
+            "C": {
+                "content": "Veritable, ja que disminueixen la seva activitat física.",
+                "correct": true
+            }
+        }
+    },
+    {
         "question": "",
         "category": "Gats",
                 "answers":{
@@ -556,527 +718,5 @@
                 "correct": false
             }
         }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "La protectora Nous Colls",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
+    }
 ]
