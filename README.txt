@@ -3,9 +3,8 @@
 
 TODO LIST:
 - Aplicar el estilo del Manual de Identidad:
-+ Botones, fondos y formas redondeados
 + Hacer que la font Abel se vea bien o si no buscar alternativa similar
-+ Aplicar colores mejor (textos, botones, fondo y formas)
++ Aplicar colores mejor (textos, botones, fondo y formas), podría añadir una barra superior y inferior para dividir el espacio
 + ¿Puedo intentar añadir algún tipo de animaciones en los diferentes elementos de la pantalla...?
 
 - Ajustes de programación:

@@ -1,15 +1,36 @@
 package UI;
 
 import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JSpinner;
+import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.border.AbstractBorder;
+import javax.swing.plaf.basic.BasicComboBoxUI;
+import javax.swing.plaf.basic.BasicTextFieldUI;
+import java.awt.BasicStroke;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Cursor;
 import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Insets;
+import java.awt.Rectangle;
+import java.awt.RenderingHints;
 
 public final class UsrIntFactory {
+
+    private static final int RADIUS_BUTTON = 15;
+    private static final int RADIUS_PANEL = 20;
+    private static final int RADIUS_FIELD = 10;
+
     public static JButton PrimaryButton(String text) {
         return StyledButton(text, ThemeStyle.SPECIAL_DARK_BLUE, ThemeStyle.SIMPLE_WHITE,
                 ThemeStyle.SPECIAL_DARK_BLUE.darker());
@@ -21,38 +42,22 @@ public final class UsrIntFactory {
     }
 
     public static JButton OutlineButton(String text) {
-        JButton newButton = new JButton(text);
+        RoundedButton newButton = new RoundedButton(text, ThemeStyle.SIMPLE_WHITE, ThemeStyle.SPECIAL_DARK_BLUE, RADIUS_BUTTON);
         newButton.setFont(ThemeStyle.FONT_BUTTON);
         newButton.setForeground(ThemeStyle.SPECIAL_DARK_BLUE);
-        newButton.setBackground(ThemeStyle.SIMPLE_WHITE);
-        newButton.setOpaque(true);
-        newButton.setContentAreaFilled(true);
-        newButton.setFocusPainted(false);
-        newButton.setBorderPainted(true);
-        newButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         newButton.setPreferredSize(new Dimension(320, 80));
         newButton.setHorizontalAlignment(SwingConstants.CENTER);
         newButton.setVerticalAlignment(SwingConstants.CENTER);
-        newButton.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(ThemeStyle.SPECIAL_DARK_BLUE, 1, true),
-                BorderFactory.createEmptyBorder(5, 10, 5, 10)));
+        newButton.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
         return newButton;
     }
 
-    private static JButton StyledButton(String text, Color bg, Color fg, Color border) {
-        JButton newButton = new JButton(text);
+    private static JButton StyledButton(String text, Color bg, Color fg, Color borderColor) {
+        RoundedButton newButton = new RoundedButton(text, bg, borderColor, RADIUS_BUTTON);
         newButton.setFont(ThemeStyle.FONT_BUTTON);
         newButton.setForeground(fg);
-        newButton.setBackground(bg);
-        newButton.setOpaque(true);
-        newButton.setContentAreaFilled(true);
-        newButton.setFocusPainted(false);
-        newButton.setBorderPainted(true);
-        newButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         newButton.setPreferredSize(new Dimension(200, 42));
-        newButton.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(border, 1, true),
-                BorderFactory.createEmptyBorder(10, 20, 10, 20)));
+        newButton.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
         return newButton;
     }
 
@@ -84,11 +89,195 @@ public final class UsrIntFactory {
     }
 
     public static JPanel CardPanel() {
-        JPanel newPanel = new JPanel();
+        JPanel newPanel = new JPanel() {
+            @Override
+            protected void paintComponent(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(getBackground());
+                g2.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, RADIUS_PANEL, RADIUS_PANEL);
+                g2.dispose();
+            }
+        };
+        newPanel.setOpaque(false);
         newPanel.setBackground(ThemeStyle.VISIT_BG);
         newPanel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(ThemeStyle.TABLE_BORDER, 1, true),
+                new RoundedBorder(ThemeStyle.TABLE_BORDER, null, 1, RADIUS_PANEL),
                 BorderFactory.createEmptyBorder(24, 28, 24, 28)));
         return newPanel;
+    }
+
+    public static void StyleTextField(JTextField field) {
+        field.setOpaque(false);
+        field.setFont(ThemeStyle.FONT_BODY);
+        field.setForeground(ThemeStyle.SIMPLE_DARK_GRAY);
+        field.setCaretColor(ThemeStyle.SIMPLE_DARK_GRAY);
+        field.setBorder(BorderFactory.createCompoundBorder(
+                new RoundedBorder(ThemeStyle.TABLE_BORDER, null, 1, RADIUS_FIELD),
+                BorderFactory.createEmptyBorder(4, 8, 4, 8)));
+        
+        // Pintamos el fondo redondeado blanco ANTES de que se dibuje el texto
+        field.setUI(new BasicTextFieldUI() {
+            @Override
+            public void paintSafely(Graphics g) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(ThemeStyle.SIMPLE_WHITE);
+                g2.fillRoundRect(0, 0, field.getWidth() - 1, field.getHeight() - 1, RADIUS_FIELD, RADIUS_FIELD);
+                g2.dispose();
+                super.paintSafely(g);
+            }
+        });
+    }
+
+    public static void StyleComboBox(JComboBox<?> comboBox) {
+        comboBox.setOpaque(false);
+        comboBox.setFont(ThemeStyle.FONT_BODY);
+        comboBox.setForeground(ThemeStyle.SIMPLE_DARK_GRAY);
+        comboBox.setBorder(BorderFactory.createCompoundBorder(
+                new RoundedBorder(ThemeStyle.TABLE_BORDER, null, 1, RADIUS_FIELD),
+                BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+        
+        // Aseguramos que los elementos del desplegable también usen la fuente y color correctos
+        comboBox.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                JLabel label = (JLabel) super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                label.setFont(ThemeStyle.FONT_BODY);
+                if (!isSelected) {
+                    label.setForeground(ThemeStyle.SIMPLE_DARK_GRAY);
+                    label.setOpaque(false);
+                }
+                return label;
+            }
+        });
+
+        comboBox.setUI(new BasicComboBoxUI() {
+            @Override
+            protected JButton createArrowButton() {
+                JButton button = super.createArrowButton();
+                button.setBorder(BorderFactory.createEmptyBorder());
+                button.setOpaque(false);
+                return button;
+            }
+            
+            @Override
+            public void paintCurrentValueBackground(Graphics g, Rectangle bounds, boolean hasFocus) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(ThemeStyle.SIMPLE_WHITE);
+                g2.fillRoundRect(0, 0, comboBox.getWidth() - 1, comboBox.getHeight() - 1, RADIUS_FIELD, RADIUS_FIELD);
+                g2.dispose();
+            }
+        });
+    }
+
+    public static void StyleSpinner(JSpinner spinner) {
+        spinner.setOpaque(false);
+        spinner.setFont(ThemeStyle.FONT_BODY);
+        spinner.setForeground(ThemeStyle.SIMPLE_DARK_GRAY);
+        spinner.setBorder(BorderFactory.createCompoundBorder(
+                new RoundedBorder(ThemeStyle.TABLE_BORDER, ThemeStyle.SIMPLE_WHITE, 1, RADIUS_FIELD),
+                BorderFactory.createEmptyBorder(2, 5, 2, 5)));
+        
+        // Eliminamos el fondo gris del editor del spinner y aplicamos el estilo
+        JComponent editor = spinner.getEditor();
+        if (editor instanceof JSpinner.DefaultEditor) {
+            JTextField tf = ((JSpinner.DefaultEditor) editor).getTextField();
+            tf.setFont(ThemeStyle.FONT_BODY);
+            tf.setForeground(ThemeStyle.SIMPLE_DARK_GRAY);
+            tf.setCaretColor(ThemeStyle.SIMPLE_DARK_GRAY);
+            tf.setOpaque(false);
+            tf.setBackground(new Color(0, 0, 0, 0));
+            tf.setBorder(BorderFactory.createEmptyBorder(2, 5, 2, 5));
+        }
+        
+        // Hacemos transparentes las flechas del spinner
+        for (Component c : spinner.getComponents()) {
+            if (c instanceof JButton) {
+                JButton btn = (JButton) c;
+                btn.setOpaque(false);
+            }
+        }
+    }
+
+    private static class RoundedButton extends JButton {
+        private final Color bgColor;
+        private final Color borderColor;
+        private final int radius;
+
+        public RoundedButton(String text, Color bgColor, Color borderColor, int radius) {
+            super(text);
+            this.bgColor = bgColor;
+            this.borderColor = borderColor;
+            this.radius = radius;
+            setOpaque(false);
+            setContentAreaFilled(false);
+            setFocusPainted(false);
+            setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+            if (bgColor != null) {
+                g2.setColor(bgColor);
+                g2.fillRoundRect(0, 0, getWidth(), getHeight(), radius, radius);
+            }
+
+            if (borderColor != null) {
+                g2.setColor(borderColor);
+                g2.setStroke(new BasicStroke(1));
+                g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, radius, radius);
+            }
+
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
+
+    private static class RoundedBorder extends AbstractBorder {
+        private final Color borderColor;
+        private final Color fillColor;
+        private final int thickness;
+        private final int radius;
+
+        RoundedBorder(Color borderColor, Color fillColor, int thickness, int radius) {
+            this.borderColor = borderColor;
+            this.fillColor = fillColor;
+            this.thickness = thickness;
+            this.radius = radius;
+        }
+
+        @Override
+        public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+            if (fillColor != null) {
+                g2.setColor(fillColor);
+                g2.fillRoundRect(x, y, width - 1, height - 1, radius, radius);
+            }
+
+            if (borderColor != null) {
+                g2.setColor(borderColor);
+                g2.setStroke(new BasicStroke(thickness));
+                g2.drawRoundRect(x, y, width - 1, height - 1, radius, radius);
+            }
+            g2.dispose();
+        }
+
+        @Override
+        public Insets getBorderInsets(Component c) {
+            return new Insets(thickness, thickness, thickness, thickness);
+        }
+
+        @Override
+        public Insets getBorderInsets(Component c, Insets insets) {
+            insets.left = insets.right = insets.top = insets.bottom = thickness;
+            return insets;
+        }
     }
 }
