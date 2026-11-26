@@ -612,109 +612,109 @@
         }
     },
     {
-        "question": "",
+        "question": "Si un gat m'ataca els turmells...",
         "category": "Gats",
                 "answers":{
             "A": {
-                "content": "",
+                "content": "Podeu tenir un tipus de ràbia, s'ha de portar al veterinari.",
                 "correct": false
             },
             "B": {
-                "content": "",
-                "correct": false
+                "content": "És que vol jugar.",
+                "correct": true
             },
             "C": {
-                "content": "",
+                "content": "Considera que el seu amo li cuida malament.",
                 "correct": false
             }
         }
     },
     {
-        "question": "",
+        "question": "Necessita un gat vacunar-se?",
         "category": "Gats",
                 "answers":{
             "A": {
-                "content": "",
+                "content": "No, no son com els gosos que els vacunen molt.",
                 "correct": false
             },
             "B": {
-                "content": "",
+                "content": "Si, de la ràbia, el càncer felí, el Mininisme i el Purrtisol.",
                 "correct": false
             },
             "C": {
-                "content": "",
+                "content": "Si, de la Rinotraqueitis, el Calicivirus, la ràbia, la leucèmia i la Panleucopènia.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Perquè al meu gat li ploren els ulls?",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "És com en els humans, sent tristesa o equivalents.",
+                "correct": false
+            },
+            "B": {
+                "content": "Pot ser pel desenvolupament de malalties de respiració comunes.",
+                "correct": true
+            },
+            "C": {
+                "content": "La visió felina és tan aguda que de tant en tant el sistema immunitari provoca que el plorin de més.",
                 "correct": false
             }
         }
     },
     {
-        "question": "",
+        "question": "Hi ha algun límit per a la tinença de gats a casa meva?",
         "category": "Gats",
                 "answers":{
             "A": {
-                "content": "",
+                "content": "No, hi ha moltes persones que tenen molts gats o animals de diferents tipus convivint en un mateix espai.",
                 "correct": false
             },
             "B": {
-                "content": "",
+                "content": "Si, en general 5 o 6, és el marge del que és acceptable per les protectores.",
                 "correct": false
             },
             "C": {
-                "content": "",
+                "content": "Sí, per llei depenent de la mida de l'habitatge i més de 4 mentre hi hagi un espai exterior.",
+                "correct": true
+            }
+        }
+    },
+    {
+        "question": "Adoptar dos gats és una bona idea...",
+        "category": "Gats",
+                "answers":{
+            "A": {
+                "content": "... mentre l'adaptador no es pugui sentir desbordat.",
+                "correct": true
+            },
+            "B": {
+                "content": "... mentre siguin desconeguts i no vinguin del mateix centre.",
+                "correct": false
+            },
+            "C": {
+                "content": "Les altres dues són correctes.",
                 "correct": false
             }
         }
     },
     {
-        "question": "",
+        "question": "El meu gat doméstic pot sortir a l'exterior?",
         "category": "Gats",
                 "answers":{
             "A": {
-                "content": "",
+                "content": "Si, de fet sense importar si és silvestre, domèstic o comunitari, tots els gats han de tenir estones d'activitat lliure a l'exterior.",
                 "correct": false
             },
             "B": {
-                "content": "",
-                "correct": false
+                "content": "Si, de fet és recomanable per moltes especies, mentre es faci amb arnes o en espais continguts i sota vigilància contínua.",
+                "correct": true
             },
             "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
-                "correct": false
-            }
-        }
-    },
-    {
-        "question": "",
-        "category": "Gats",
-                "answers":{
-            "A": {
-                "content": "",
-                "correct": false
-            },
-            "B": {
-                "content": "",
-                "correct": false
-            },
-            "C": {
-                "content": "",
+                "content": "No, un gat domèstic només pot sortir en transport perquè pot provocar brots psicotics.",
                 "correct": false
             }
         }

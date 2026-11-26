@@ -2,7 +2,6 @@
 # App Quiz Tinença Responsable
 
 TODO LIST:
-- Hacer 20 preguntas para cada apartado (DOING)
 - Aplicar el estilo del Manual de Identidad:
 + Botones, fondos y formas redondeados
 + Hacer que la font Abel se vea bien o si no buscar alternativa similar
