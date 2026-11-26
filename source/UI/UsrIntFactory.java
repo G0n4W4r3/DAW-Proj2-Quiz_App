@@ -4,6 +4,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
@@ -29,10 +30,12 @@ public final class UsrIntFactory {
         newButton.setFocusPainted(false);
         newButton.setBorderPainted(true);
         newButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        newButton.setPreferredSize(new Dimension(200, 42));
+        newButton.setPreferredSize(new Dimension(320, 80));
+        newButton.setHorizontalAlignment(SwingConstants.CENTER);
+        newButton.setVerticalAlignment(SwingConstants.CENTER);
         newButton.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(ThemeStyle.SPECIAL_DARK_BLUE, 1, true),
-                BorderFactory.createEmptyBorder(10, 20, 10, 20)));
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)));
         return newButton;
     }
 

@@ -8,19 +8,31 @@ import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.Timer;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Frame;
 
 public class ScreenQuiz extends ScreenBase {
 
     public static final String TEXT_PROGRESS = "Pregunta %d/%d  |  Racha: %d";
     public static final String TEXT_CORRECT = "Correcte!";
     public static final String TEXT_INCORRECT = "Incorrecte.";
-    public static final String TEXT_QUESTION_WRAP = "<html><div style='width:500px;text-align:center;'>%s</div></html>";
+    public static final String TEXT_QUESTION_WRAP = "<html><div style='text-align:center;'>%s</div></html>";
+    public static final String TEXT_ANSWER_WRAP = "<html><div style='width:500px;text-align:center;'>%s</div></html>";
+    
+    public static final String TEXT_RETRY = "Reintentar";
+    public static final String TEXT_EXIT = "Sortir";
+    
+    public static final String TEXT_CONFIRM_TITLE = "Confirmar reintent";
+    public static final String TEXT_CONFIRM_MESSAGE = "<html><div style='text-align:center;'>Estàs segur que vols reiniciar la partida?<br>Perdràs el progrés actual.</div></html>";
+    public static final String TEXT_CONFIRM_YES = "Sí, reintentar";
+    public static final String TEXT_CONFIRM_SETUP = "Tornar a la configuració";
+    public static final String TEXT_CONFIRM_NO = "Cancel·lar";
 
     private static final int FEEDBACK_DELAY_MS = 1200;
 
@@ -42,6 +54,7 @@ public class ScreenQuiz extends ScreenBase {
 
         questionLabel = UsrIntFactory.Title(" ");
         questionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        questionLabel.setMaximumSize(new Dimension(800, 120));
 
         feedbackLabel = UsrIntFactory.Body(" ");
         feedbackLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -54,16 +67,35 @@ public class ScreenQuiz extends ScreenBase {
             answerButtons[iter].addActionListener(e -> OnAnswerClick(idx));
         }
 
+        JPanel actionButtonsPanel = new JPanel();
+        actionButtonsPanel.setLayout(new BoxLayout(actionButtonsPanel, BoxLayout.X_AXIS));
+        actionButtonsPanel.setBackground(ThemeStyle.VISIT_BG);
+        actionButtonsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JButton retryButton = UsrIntFactory.SecondaryButton(TEXT_RETRY);
+        retryButton.addActionListener(e -> OnRetryClick());
+
+        JButton exitButton = UsrIntFactory.SecondaryButton(TEXT_EXIT);
+        exitButton.addActionListener(e -> System.exit(0));
+
+        actionButtonsPanel.add(retryButton);
+        actionButtonsPanel.add(Box.createRigidArea(new Dimension(20, 0)));
+        actionButtonsPanel.add(exitButton);
+
         center.add(progressLabel);
         center.add(Box.createRigidArea(new Dimension(0, 10)));
         center.add(questionLabel);
         center.add(Box.createRigidArea(new Dimension(0, 20)));
+        
         for (JButton b : answerButtons) {
             center.add(b);
             center.add(Box.createRigidArea(new Dimension(0, 8)));
         }
+        
         center.add(Box.createRigidArea(new Dimension(0, 10)));
         center.add(feedbackLabel);
+        center.add(Box.createRigidArea(new Dimension(0, 20)));
+        center.add(actionButtonsPanel);
 
         add(center, BorderLayout.CENTER);
     }
@@ -86,11 +118,14 @@ public class ScreenQuiz extends ScreenBase {
         questionLabel.setText(String.format(TEXT_QUESTION_WRAP, currentQuestion.GetContent()));
         feedbackLabel.setText(" ");
 
-        Answer[] answers = currentQuestion.GetAnswers();
+        Answer[] answers = engine.GetCurrentAnswers();
         for (int iter = 0; iter < answerButtons.length; iter++) {
-            answerButtons[iter].setText(answers[iter].GetAnswerContent());
+            answerButtons[iter].setText(String.format(TEXT_ANSWER_WRAP, answers[iter].GetAnswerContent()));
             answerButtons[iter].setEnabled(true);
         }
+        
+        questionLabel.revalidate();
+        questionLabel.repaint();
     }
 
     private void OnAnswerClick(int idx) {
@@ -112,6 +147,56 @@ public class ScreenQuiz extends ScreenBase {
         });
         timer.setRepeats(false);
         timer.start();
+    }
+
+    private void OnRetryClick() {
+        JDialog dialog = new JDialog((Frame) javax.swing.SwingUtilities.getWindowAncestor(this), TEXT_CONFIRM_TITLE, true);
+        dialog.setLayout(new BorderLayout());
+        dialog.getContentPane().setBackground(ThemeStyle.VISIT_BG);
+
+        JPanel content = new JPanel();
+        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
+        content.setBackground(ThemeStyle.VISIT_BG);
+        content.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
+
+        JLabel messageLabel = UsrIntFactory.Subtitle(TEXT_CONFIRM_MESSAGE);
+        messageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JPanel buttonsPanel = new JPanel();
+        buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
+        buttonsPanel.setBackground(ThemeStyle.VISIT_BG);
+        buttonsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        JButton yesButton = UsrIntFactory.PrimaryButton(TEXT_CONFIRM_YES);
+        yesButton.addActionListener(e -> {
+            dialog.dispose();
+            manager.GetEngine().RestartGame();
+            RenderCurrentQuestion();
+        });
+
+        JButton setupButton = UsrIntFactory.SecondaryButton(TEXT_CONFIRM_SETUP);
+        setupButton.addActionListener(e -> {
+            dialog.dispose();
+            manager.Show(UsrIntManager.SETUP);
+        });
+
+        JButton noButton = UsrIntFactory.SecondaryButton(TEXT_CONFIRM_NO);
+        noButton.addActionListener(e -> dialog.dispose());
+
+        buttonsPanel.add(yesButton);
+        buttonsPanel.add(Box.createRigidArea(new Dimension(10, 0)));
+        buttonsPanel.add(setupButton);
+        buttonsPanel.add(Box.createRigidArea(new Dimension(10, 0)));
+        buttonsPanel.add(noButton);
+
+        content.add(messageLabel);
+        content.add(Box.createRigidArea(new Dimension(0, 30)));
+        content.add(buttonsPanel);
+
+        dialog.add(content, BorderLayout.CENTER);
+        dialog.pack();
+        dialog.setLocationRelativeTo(this);
+        dialog.setVisible(true);
     }
 
     private void FinishGame() {

@@ -1,19 +1,23 @@
 package UI;
 
 import classes.QuizEngine;
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
 import java.awt.Dimension;
+import java.io.File;
 import java.util.HashMap;
 import java.util.Map;
 
 public class UsrIntManager {
+
     public static final String WELCOME = "welcome";
     public static final String SETUP = "setup";
     public static final String QUIZ = "quiz";
     public static final String RESULT = "result";
     public static final String STATS = "stats";
+    public static final String TEXT_WINDOW_TITLE = "Pet Quiz";
 
     private final JFrame frame;
     private final JPanel container;
@@ -33,12 +37,19 @@ public class UsrIntManager {
         RegisterScreen(RESULT, new ScreenResults(this));
         RegisterScreen(STATS, new ScreenStats(this));
 
-        frame = new JFrame("Pet Quiz");
+        frame = new JFrame(TEXT_WINDOW_TITLE);
         frame.setContentPane(container);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setMinimumSize(new Dimension(720, 480));
         frame.setSize(820, 560);
         frame.setLocationRelativeTo(null);
+
+        File iconFile = new File("source/assets/icon_quiz-nous_colls.png");
+        if (iconFile.exists()) {
+            ImageIcon icon = new ImageIcon(iconFile.getAbsolutePath());
+            frame.setIconImage(icon.getImage());
+        }
+
         frame.setVisible(true);
 
         Show(WELCOME);

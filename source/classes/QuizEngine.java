@@ -1,6 +1,7 @@
 package classes;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class QuizEngine {
@@ -14,7 +15,8 @@ public class QuizEngine {
     public static final String TEXT_RESULT_MID = "No està malament! Encara pots aprendre més.";
     public static final String TEXT_RESULT_LOW = "Cal practicar més! Les mascotes necessiten cura i atenció.";
     public static final String TEXT_RESULT_FORMAT = "%s (%.2f%% d'encerts)";
-    public static final String TEXT_STATS_EMPTY = "Encara no has jugat cap partida.";
+    
+    public static final String TEXT_STATS_EMPTY = "<html><body>Encara no has jugat cap partida.</body></html>";
     public static final String TEXT_STATS_ROW = "Usuari: %s | Data: %s | Correctes: %d | Incorrectes: %d | Categoria: %s<br>";
 
     private final QuestionBank questionBank;
@@ -30,6 +32,8 @@ public class QuizEngine {
     private int streak;
     private int bonusPoints;
     private boolean gameOver;
+    private Answer[] shuffledAnswers;
+    private int totalQuestions;
 
     public QuizEngine() {
         this.questionBank = new QuestionBank();
@@ -47,7 +51,12 @@ public class QuizEngine {
     public void StartGame(String username, String category, int amount) {
         this.username = username;
         this.category = category;
-        this.session = questionBank.GetRandomQuestions(category, amount);
+        
+        int available = questionBank.CountByCategory(category);
+        int safeAmount = Math.min(amount, available);
+        
+        this.totalQuestions = safeAmount;
+        this.session = questionBank.GetRandomQuestions(category, safeAmount);
         this.index = 0;
         this.correctCount = 0;
         this.incorrectCount = 0;
@@ -55,10 +64,31 @@ public class QuizEngine {
         this.streak = 0;
         this.bonusPoints = 0;
         this.gameOver = false;
+        ShuffleCurrentAnswers();
+    }
+
+    public void RestartGame() {
+        StartGame(username, category, totalQuestions);
+    }
+
+    private void ShuffleCurrentAnswers() {
+        Question q = GetCurrentQuestion();
+        if (q == null) {
+            shuffledAnswers = new Answer[0];
+            return;
+        }
+        List<Answer> list = new ArrayList<>();
+        Collections.addAll(list, q.GetAnswers());
+        Collections.shuffle(list);
+        shuffledAnswers = list.toArray(new Answer[0]);
     }
 
     public Question GetCurrentQuestion() {
         return (session != null && index < session.size()) ? session.get(index) : null;
+    }
+
+    public Answer[] GetCurrentAnswers() {
+        return shuffledAnswers;
     }
 
     public int GetIndex() {
@@ -101,12 +131,10 @@ public class QuizEngine {
         if (gameOver) {
             return false;
         }
-        Question q = GetCurrentQuestion();
-        Answer[] answers = q.GetAnswers();
-        if (answerIndex < 0 || answerIndex >= answers.length) {
+        if (answerIndex < 0 || answerIndex >= shuffledAnswers.length) {
             return false;
         }
-        boolean isCorrect = answers[answerIndex].GetIsCorrect();
+        boolean isCorrect = shuffledAnswers[answerIndex].GetIsCorrect();
         if (isCorrect) {
             correctCount++;
             streak++;
@@ -127,7 +155,11 @@ public class QuizEngine {
 
     public boolean Advance() {
         index++;
-        return index < session.size() && !gameOver;
+        if (index < session.size() && !gameOver) {
+            ShuffleCurrentAnswers();
+            return true;
+        }
+        return false;
     }
 
     public boolean IsFinished() {
@@ -162,7 +194,7 @@ public class QuizEngine {
         if (history.isEmpty()) {
             return TEXT_STATS_EMPTY;
         }
-        StringBuilder builtString = new StringBuilder("<html>");
+        StringBuilder builtString = new StringBuilder("<html><body>");
         for (GameRecord record : history) {
             builtString.append(String.format(TEXT_STATS_ROW,
                     record.GetUsername(),
@@ -171,7 +203,7 @@ public class QuizEngine {
                     record.GetIncorrect(),
                     record.GetCategory()));
         }
-        builtString.append("</html>");
+        builtString.append("</body></html>");
         return builtString.toString();
     }
 }
