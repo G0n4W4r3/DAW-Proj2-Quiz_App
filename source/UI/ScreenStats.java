@@ -13,6 +13,7 @@ import javax.swing.JTextPane;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.GridBagLayout;
 
 public class ScreenStats extends ScreenBase {
 
@@ -25,10 +26,11 @@ public class ScreenStats extends ScreenBase {
     public ScreenStats(UsrIntManager manager) {
         super(manager);
 
+        setLayout(new GridBagLayout());
+
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
         center.setBackground(ThemeStyle.VISIT_BG);
-        center.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
 
         JLabel title = UsrIntFactory.Title(TEXT_TITLE);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -40,14 +42,15 @@ public class ScreenStats extends ScreenBase {
         statsPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JScrollPane scroll = new JScrollPane(statsPane);
-        scroll.setAlignmentX(Component.CENTER_ALIGNMENT);
-        scroll.setBorder(BorderFactory.createLineBorder(ThemeStyle.TABLE_BORDER, 1, true));
+        scroll.setBorder(null);
+        scroll.setOpaque(false);
+        scroll.getViewport().setOpaque(false);
         
-        JPanel tableContainer = new JPanel(new BorderLayout());
-        tableContainer.setBackground(ThemeStyle.VISIT_BG);
+        JPanel tableContainer = UsrIntFactory.CardPanel();
+        tableContainer.setLayout(new BorderLayout());
         tableContainer.setAlignmentX(Component.CENTER_ALIGNMENT);
-        tableContainer.setPreferredSize(new Dimension(600, 250));
-        tableContainer.setMaximumSize(new Dimension(600, 250));
+        tableContainer.setPreferredSize(new Dimension(650, 300));
+        tableContainer.setMaximumSize(new Dimension(650, 300));
         tableContainer.add(scroll, BorderLayout.CENTER);
 
         JPanel buttonsPanel = new JPanel();
@@ -66,12 +69,12 @@ public class ScreenStats extends ScreenBase {
         buttonsPanel.add(exit);
 
         center.add(title);
-        center.add(Box.createRigidArea(new Dimension(0, 20)));
-        center.add(tableContainer);
         center.add(Box.createRigidArea(new Dimension(0, 30)));
+        center.add(tableContainer);
+        center.add(Box.createRigidArea(new Dimension(0, 40)));
         center.add(buttonsPanel);
 
-        add(center, BorderLayout.CENTER);
+        add(center);
     }
 
     @Override

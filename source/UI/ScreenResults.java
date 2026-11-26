@@ -7,6 +7,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
 
@@ -16,9 +17,10 @@ public class ScreenResults extends ScreenBase {
     public static final String TEXT_PLAY_AGAIN = "Tornar a jugar";
     public static final String TEXT_SEE_STATS = "Estadístiques";
     public static final String TEXT_EXIT = "Sortir";
-    public static final String TEXT_SUMMARY = "<html><div style='width:600px; text-align:center;'>%s<br><br>Correctes: %d  |  Incorrectes: %d</div></html>";
+    public static final String TEXT_SUMMARY_DATA = "Correctes: %d  |  Incorrectes: %d  |  Percentatge: %.2f%%";
 
     private final JLabel messageLabel;
+    private final JLabel dataLabel;
 
     public ScreenResults(UsrIntManager manager) {
         super(manager);
@@ -34,6 +36,11 @@ public class ScreenResults extends ScreenBase {
 
         messageLabel = UsrIntFactory.Subtitle(" ");
         messageLabel.setAlignmentX(CENTER_ALIGNMENT);
+        messageLabel.setHorizontalAlignment(SwingConstants.CENTER);
+
+        dataLabel = UsrIntFactory.Body(" ");
+        dataLabel.setAlignmentX(CENTER_ALIGNMENT);
+        dataLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
         JPanel buttonsPanel = new JPanel();
         buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
@@ -50,15 +57,17 @@ public class ScreenResults extends ScreenBase {
         exit.addActionListener(e -> System.exit(0));
 
         buttonsPanel.add(playAgain);
-        buttonsPanel.add(Box.createRigidArea(new Dimension(10, 0)));
+        buttonsPanel.add(Box.createRigidArea(new Dimension(15, 0)));
         buttonsPanel.add(seeStats);
-        buttonsPanel.add(Box.createRigidArea(new Dimension(10, 0)));
+        buttonsPanel.add(Box.createRigidArea(new Dimension(15, 0)));
         buttonsPanel.add(exit);
 
         center.add(title);
-        center.add(Box.createRigidArea(new Dimension(0, 30)));
-        center.add(messageLabel);
         center.add(Box.createRigidArea(new Dimension(0, 40)));
+        center.add(messageLabel);
+        center.add(Box.createRigidArea(new Dimension(0, 20)));
+        center.add(dataLabel);
+        center.add(Box.createRigidArea(new Dimension(0, 50)));
         center.add(buttonsPanel);
 
         add(center);
@@ -67,9 +76,12 @@ public class ScreenResults extends ScreenBase {
     @Override
     public void onShow() {
         QuizEngine engine = manager.GetEngine();
-        messageLabel.setText(String.format(TEXT_SUMMARY,
-                engine.GetResultMessage(),
+        
+        messageLabel.setText(engine.GetResultMessage());
+        
+        dataLabel.setText(String.format(TEXT_SUMMARY_DATA,
                 engine.GetCorrectCount(),
-                engine.GetIncorrectCount()));
+                engine.GetIncorrectCount(),
+                engine.GetPercentage()));
     }
 }

@@ -2,7 +2,6 @@ package UI;
 
 import classes.QuizEngine;
 
-import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
@@ -12,10 +11,10 @@ import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.GridBagLayout;
 import java.util.List;
 
 public class ScreenSetup extends ScreenBase {
@@ -32,7 +31,7 @@ public class ScreenSetup extends ScreenBase {
     public static final String TEXT_ERROR_AMOUNT_FORMAT = "Només hi ha %d preguntes en aquesta categoria.";
 
     private static final int MIN_QUESTIONS = 5;
-    private static final int FORM_WIDTH = 300;
+    private static final int FORM_WIDTH = 350;
 
     private final JTextField nameField;
     private final JComboBox<String> categoryBox;
@@ -42,10 +41,11 @@ public class ScreenSetup extends ScreenBase {
     public ScreenSetup(UsrIntManager manager) {
         super(manager);
 
+        setLayout(new GridBagLayout());
+
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
         center.setBackground(ThemeStyle.VISIT_BG);
-        center.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
 
         JLabel title = UsrIntFactory.Title(TEXT_TITLE);
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -62,6 +62,7 @@ public class ScreenSetup extends ScreenBase {
         nameField = new JTextField(15);
         nameField.setAlignmentX(Component.LEFT_ALIGNMENT);
         nameField.setMaximumSize(new Dimension(FORM_WIDTH, 32));
+        UsrIntFactory.StyleInput(nameField);
 
         JLabel categoryLabel = UsrIntFactory.Body(TEXT_CATEGORY_LABEL);
         categoryLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -69,12 +70,14 @@ public class ScreenSetup extends ScreenBase {
         categoryBox.setAlignmentX(Component.LEFT_ALIGNMENT);
         categoryBox.setMaximumSize(new Dimension(FORM_WIDTH, 32));
         categoryBox.addActionListener(e -> UpdateMaxAmount());
+        UsrIntFactory.StyleComboBox(categoryBox);
 
         JLabel amountLabel = UsrIntFactory.Body(TEXT_AMOUNT_LABEL);
         amountLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         amountSpinner = new JSpinner(new SpinnerNumberModel(MIN_QUESTIONS, MIN_QUESTIONS, 100, 1));
         amountSpinner.setAlignmentX(Component.LEFT_ALIGNMENT);
         amountSpinner.setMaximumSize(new Dimension(FORM_WIDTH, 32));
+        UsrIntFactory.StyleInput(amountSpinner);
 
         errorLabel = new JLabel(" ");
         errorLabel.setForeground(Color.RED);
@@ -83,11 +86,11 @@ public class ScreenSetup extends ScreenBase {
         formPanel.add(nameLabel);
         formPanel.add(Box.createRigidArea(new Dimension(0, 5)));
         formPanel.add(nameField);
-        formPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        formPanel.add(Box.createRigidArea(new Dimension(0, 15)));
         formPanel.add(categoryLabel);
         formPanel.add(Box.createRigidArea(new Dimension(0, 5)));
         formPanel.add(categoryBox);
-        formPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        formPanel.add(Box.createRigidArea(new Dimension(0, 15)));
         formPanel.add(amountLabel);
         formPanel.add(Box.createRigidArea(new Dimension(0, 5)));
         formPanel.add(amountSpinner);
@@ -119,14 +122,14 @@ public class ScreenSetup extends ScreenBase {
         secondaryButtons.add(exit);
 
         center.add(title);
-        center.add(Box.createRigidArea(new Dimension(0, 20)));
+        center.add(Box.createRigidArea(new Dimension(0, 30)));
         center.add(formPanel);
-        center.add(Box.createRigidArea(new Dimension(0, 10)));
+        center.add(Box.createRigidArea(new Dimension(0, 20)));
         center.add(start);
-        center.add(Box.createRigidArea(new Dimension(0, 15)));
+        center.add(Box.createRigidArea(new Dimension(0, 20)));
         center.add(secondaryButtons);
 
-        add(center, BorderLayout.CENTER);
+        add(center);
     }
 
     private void UpdateMaxAmount() {

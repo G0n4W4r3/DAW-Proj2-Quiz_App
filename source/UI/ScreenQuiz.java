@@ -23,7 +23,7 @@ public class ScreenQuiz extends ScreenBase {
     public static final String TEXT_CORRECT = "Correcte!";
     public static final String TEXT_INCORRECT = "Incorrecte.";
     public static final String TEXT_QUESTION_WRAP = "<html><div style='text-align:center;'>%s</div></html>";
-    public static final String TEXT_ANSWER_WRAP = "<html><div style='width:500px;text-align:center;'>%s</div></html>";
+    public static final String TEXT_ANSWER_WRAP = "<html><div style='width:450px;text-align:center;'>%s</div></html>";
     
     public static final String TEXT_RETRY = "Reintentar";
     public static final String TEXT_EXIT = "Sortir";
@@ -47,14 +47,14 @@ public class ScreenQuiz extends ScreenBase {
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
         center.setBackground(ThemeStyle.VISIT_BG);
-        center.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
+        center.setBorder(BorderFactory.createEmptyBorder(40, 40, 40, 40));
 
         progressLabel = UsrIntFactory.Subtitle(" ");
         progressLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         questionLabel = UsrIntFactory.Title(" ");
         questionLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
-        questionLabel.setMaximumSize(new Dimension(800, 120));
+        questionLabel.setMaximumSize(new Dimension(750, 120));
 
         feedbackLabel = UsrIntFactory.Body(" ");
         feedbackLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -64,6 +64,7 @@ public class ScreenQuiz extends ScreenBase {
             final int idx = iter;
             answerButtons[iter] = UsrIntFactory.OutlineButton(" ");
             answerButtons[iter].setAlignmentX(Component.CENTER_ALIGNMENT);
+            answerButtons[iter].setMaximumSize(new Dimension(600, 70));
             answerButtons[iter].addActionListener(e -> OnAnswerClick(idx));
         }
 
@@ -83,18 +84,18 @@ public class ScreenQuiz extends ScreenBase {
         actionButtonsPanel.add(exitButton);
 
         center.add(progressLabel);
-        center.add(Box.createRigidArea(new Dimension(0, 10)));
-        center.add(questionLabel);
         center.add(Box.createRigidArea(new Dimension(0, 20)));
+        center.add(questionLabel);
+        center.add(Box.createRigidArea(new Dimension(0, 40)));
         
         for (JButton b : answerButtons) {
             center.add(b);
-            center.add(Box.createRigidArea(new Dimension(0, 8)));
+            center.add(Box.createRigidArea(new Dimension(0, 15)));
         }
         
-        center.add(Box.createRigidArea(new Dimension(0, 10)));
+        center.add(Box.createRigidArea(new Dimension(0, 15)));
         center.add(feedbackLabel);
-        center.add(Box.createRigidArea(new Dimension(0, 20)));
+        center.add(Box.createRigidArea(new Dimension(0, 30)));
         center.add(actionButtonsPanel);
 
         add(center, BorderLayout.CENTER);
@@ -115,6 +116,7 @@ public class ScreenQuiz extends ScreenBase {
 
         progressLabel.setText(String.format(TEXT_PROGRESS,
                 engine.GetIndex() + 1, engine.GetTotal(), engine.GetStreak()));
+        
         questionLabel.setText(String.format(TEXT_QUESTION_WRAP, currentQuestion.GetContent()));
         feedbackLabel.setText(" ");
 

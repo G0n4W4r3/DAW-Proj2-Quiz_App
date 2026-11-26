@@ -14,7 +14,6 @@ public class QuizEngine {
     public static final String TEXT_RESULT_HIGH = "Molt bé! Tens un gran coneixement sobre mascotes.";
     public static final String TEXT_RESULT_MID = "No està malament! Encara pots aprendre més.";
     public static final String TEXT_RESULT_LOW = "Cal practicar més! Les mascotes necessiten cura i atenció.";
-    public static final String TEXT_RESULT_FORMAT = "%s (%.2f%% d'encerts)";
     
     public static final String TEXT_STATS_EMPTY = "<html><body>Encara no has jugat cap partida.</body></html>";
     public static final String TEXT_STATS_ROW = "Usuari: %s | Data: %s | Correctes: %d | Incorrectes: %d | Categoria: %s<br>";
@@ -170,20 +169,18 @@ public class QuizEngine {
         int total = correctCount + incorrectCount;
         return total == 0 ? 0 : (correctCount * 100.0) / total;
     }
-
+    
     public String GetResultMessage() {
         double percentage = GetPercentage();
-        String messageToShow;
         if (percentage == 100.0) {
-            messageToShow = TEXT_RESULT_PERFECT;
+            return TEXT_RESULT_PERFECT;
         } else if (percentage >= 67.0) {
-            messageToShow = TEXT_RESULT_HIGH;
+            return TEXT_RESULT_HIGH;
         } else if (percentage >= 34.0) {
-            messageToShow = TEXT_RESULT_MID;
+            return TEXT_RESULT_MID;
         } else {
-            messageToShow = TEXT_RESULT_LOW;
+            return TEXT_RESULT_LOW;
         }
-        return String.format(TEXT_RESULT_FORMAT, messageToShow, percentage);
     }
 
     public void SaveRecord() {

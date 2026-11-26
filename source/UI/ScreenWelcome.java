@@ -6,9 +6,9 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.io.File;
 
@@ -22,10 +22,11 @@ public class ScreenWelcome extends ScreenBase {
     public ScreenWelcome(UsrIntManager manager) {
         super(manager);
 
+        setLayout(new GridBagLayout());
+
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
         center.setBackground(ThemeStyle.VISIT_BG);
-        center.setBorder(javax.swing.BorderFactory.createEmptyBorder(40, 40, 40, 40));
 
         JLabel logoLabel = new JLabel();
         File logoFile = new File("source/assets/logo-nous_colls.png");
@@ -60,14 +61,14 @@ public class ScreenWelcome extends ScreenBase {
         buttonsPanel.add(exit);
 
         center.add(logoLabel);
-        center.add(Box.createRigidArea(new Dimension(0, 20)));
+        center.add(Box.createRigidArea(new Dimension(0, 30)));
         center.add(title);
         center.add(Box.createRigidArea(new Dimension(0, 10)));
         center.add(subtitle);
-        center.add(Box.createRigidArea(new Dimension(0, 30)));
+        center.add(Box.createRigidArea(new Dimension(0, 40)));
         center.add(buttonsPanel);
 
-        add(center, BorderLayout.CENTER);
+        add(center);
     }
 
     @Override

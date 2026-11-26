@@ -40,11 +40,13 @@ public class UsrIntManager {
         frame = new JFrame(TEXT_WINDOW_TITLE);
         frame.setContentPane(container);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setMinimumSize(new Dimension(720, 480));
-        frame.setSize(820, 560);
+        
+        frame.setResizable(false);
+        frame.setSize(800, 600);
+        
         frame.setLocationRelativeTo(null);
 
-        File iconFile = new File("source/assets/icon_quiz-nous_colls.png");
+        File iconFile = new File("source/assets/icona_quiz-nous_colls.png");
         if (iconFile.exists()) {
             ImageIcon icon = new ImageIcon(iconFile.getAbsolutePath());
             frame.setIconImage(icon.getImage());
