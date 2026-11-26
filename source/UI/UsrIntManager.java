@@ -46,7 +46,7 @@ public class UsrIntManager {
         
         frame.setLocationRelativeTo(null);
 
-        File iconFile = new File("source/assets/icona_quiz-nous_colls.png");
+        File iconFile = new File("source/assets/icon_quiz-nous_colls.png");
         if (iconFile.exists()) {
             ImageIcon icon = new ImageIcon(iconFile.getAbsolutePath());
             frame.setIconImage(icon.getImage());

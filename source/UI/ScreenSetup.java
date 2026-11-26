@@ -62,7 +62,6 @@ public class ScreenSetup extends ScreenBase {
         nameField = new JTextField(15);
         nameField.setAlignmentX(Component.LEFT_ALIGNMENT);
         nameField.setMaximumSize(new Dimension(FORM_WIDTH, 32));
-        UsrIntFactory.StyleInput(nameField);
 
         JLabel categoryLabel = UsrIntFactory.Body(TEXT_CATEGORY_LABEL);
         categoryLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
@@ -70,14 +69,12 @@ public class ScreenSetup extends ScreenBase {
         categoryBox.setAlignmentX(Component.LEFT_ALIGNMENT);
         categoryBox.setMaximumSize(new Dimension(FORM_WIDTH, 32));
         categoryBox.addActionListener(e -> UpdateMaxAmount());
-        UsrIntFactory.StyleComboBox(categoryBox);
 
         JLabel amountLabel = UsrIntFactory.Body(TEXT_AMOUNT_LABEL);
         amountLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
         amountSpinner = new JSpinner(new SpinnerNumberModel(MIN_QUESTIONS, MIN_QUESTIONS, 100, 1));
         amountSpinner.setAlignmentX(Component.LEFT_ALIGNMENT);
         amountSpinner.setMaximumSize(new Dimension(FORM_WIDTH, 32));
-        UsrIntFactory.StyleInput(amountSpinner);
 
         errorLabel = new JLabel(" ");
         errorLabel.setForeground(Color.RED);
