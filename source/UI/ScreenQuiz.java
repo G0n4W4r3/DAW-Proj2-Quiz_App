@@ -3,7 +3,6 @@ package UI;
 import classes.Answer;
 import classes.Question;
 import classes.QuizEngine;
-
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;

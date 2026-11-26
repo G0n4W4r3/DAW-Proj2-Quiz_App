@@ -5,7 +5,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.CardLayout;
-import java.awt.Dimension;
 import java.io.File;
 import java.util.HashMap;
 import java.util.Map;

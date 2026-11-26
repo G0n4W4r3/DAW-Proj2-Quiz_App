@@ -1,7 +1,6 @@
 package UI;
 
 import classes.QuizEngine;
-
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;

@@ -115,8 +115,6 @@ public final class UsrIntFactory {
         field.setBorder(BorderFactory.createCompoundBorder(
                 new RoundedBorder(ThemeStyle.TABLE_BORDER, null, 1, RADIUS_FIELD),
                 BorderFactory.createEmptyBorder(4, 8, 4, 8)));
-        
-        // Pintamos el fondo redondeado blanco ANTES de que se dibuje el texto
         field.setUI(new BasicTextFieldUI() {
             @Override
             public void paintSafely(Graphics g) {
@@ -137,8 +135,6 @@ public final class UsrIntFactory {
         comboBox.setBorder(BorderFactory.createCompoundBorder(
                 new RoundedBorder(ThemeStyle.TABLE_BORDER, null, 1, RADIUS_FIELD),
                 BorderFactory.createEmptyBorder(2, 5, 2, 5)));
-        
-        // Aseguramos que los elementos del desplegable también usen la fuente y color correctos
         comboBox.setRenderer(new DefaultListCellRenderer() {
             @Override
             public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
@@ -179,8 +175,6 @@ public final class UsrIntFactory {
         spinner.setBorder(BorderFactory.createCompoundBorder(
                 new RoundedBorder(ThemeStyle.TABLE_BORDER, ThemeStyle.SIMPLE_WHITE, 1, RADIUS_FIELD),
                 BorderFactory.createEmptyBorder(2, 5, 2, 5)));
-        
-        // Eliminamos el fondo gris del editor del spinner y aplicamos el estilo
         JComponent editor = spinner.getEditor();
         if (editor instanceof JSpinner.DefaultEditor) {
             JTextField tf = ((JSpinner.DefaultEditor) editor).getTextField();
@@ -191,8 +185,6 @@ public final class UsrIntFactory {
             tf.setBackground(new Color(0, 0, 0, 0));
             tf.setBorder(BorderFactory.createEmptyBorder(2, 5, 2, 5));
         }
-        
-        // Hacemos transparentes las flechas del spinner
         for (Component c : spinner.getComponents()) {
             if (c instanceof JButton) {
                 JButton btn = (JButton) c;
