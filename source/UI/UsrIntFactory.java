@@ -8,11 +8,14 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
+import javax.swing.JScrollBar;
+import javax.swing.JScrollPane;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.AbstractBorder;
 import javax.swing.plaf.basic.BasicComboBoxUI;
+import javax.swing.plaf.basic.BasicScrollBarUI;
 import javax.swing.plaf.basic.BasicTextFieldUI;
 import java.awt.BasicStroke;
 import java.awt.Color;
@@ -85,7 +88,6 @@ public final class UsrIntFactory {
         RoundedButton newButton = new RoundedButton(text, bg, borderColor, RADIUS_BUTTON);
         newButton.setFont(ThemeStyle.FONT_BUTTON);
         newButton.setForeground(fg);
-        // Reducido ligeramente de 200 a 170 para que quepan mejor
         newButton.setPreferredSize(new Dimension(170, 42)); 
         newButton.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
         return newButton;
@@ -135,6 +137,65 @@ public final class UsrIntFactory {
                 new RoundedBorder(ThemeStyle.TABLE_BORDER, null, 1, RADIUS_PANEL),
                 BorderFactory.createEmptyBorder(24, 28, 24, 28)));
         return newPanel;
+    }
+
+    public static void StyleScrollPane(JScrollPane scrollPane) {
+        scrollPane.setBorder(null);
+        scrollPane.setOpaque(false);
+        scrollPane.getViewport().setOpaque(false);
+        scrollPane.getVerticalScrollBar().setUnitIncrement(16);
+        scrollPane.getHorizontalScrollBar().setUnitIncrement(16);
+        StyleScrollBar(scrollPane.getVerticalScrollBar());
+        StyleScrollBar(scrollPane.getHorizontalScrollBar());
+    }
+
+    private static void StyleScrollBar(JScrollBar scrollBar) {
+        scrollBar.setOpaque(false);
+        scrollBar.setPreferredSize(new Dimension(10, 10));
+        scrollBar.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        scrollBar.setUI(new BasicScrollBarUI() {
+            @Override
+            protected JButton createDecreaseButton(int orientation) {
+                return CreateZeroButton();
+            }
+
+            @Override
+            protected JButton createIncreaseButton(int orientation) {
+                return CreateZeroButton();
+            }
+
+            private JButton CreateZeroButton() {
+                JButton button = new JButton();
+                button.setPreferredSize(new Dimension(0, 0));
+                button.setMinimumSize(new Dimension(0, 0));
+                button.setMaximumSize(new Dimension(0, 0));
+                return button;
+            }
+
+            @Override
+            protected void paintTrack(Graphics g, JComponent c, Rectangle trackBounds) {
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                g2.setColor(ThemeStyle.TABLE_BORDER);
+                g2.fillRoundRect(trackBounds.x + 2, trackBounds.y, trackBounds.width - 4, trackBounds.height, 8, 8);
+                g2.dispose();
+            }
+
+            @Override
+            protected void paintThumb(Graphics g, JComponent c, Rectangle thumbBounds) {
+                if (thumbBounds.isEmpty() || !scrollbar.isEnabled()) {
+                    return;
+                }
+                Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+                Color thumbColor = (isDragging || isThumbRollover())
+                        ? ThemeStyle.BACK_DARKER_BROWN.darker()
+                        : ThemeStyle.BACK_DARKER_BROWN;
+                g2.setColor(thumbColor);
+                g2.fillRoundRect(thumbBounds.x + 2, thumbBounds.y + 2, thumbBounds.width - 4, thumbBounds.height - 4, 8, 8);
+                g2.dispose();
+            }
+        });
     }
 
     public static void StyleTextField(JTextField field) {

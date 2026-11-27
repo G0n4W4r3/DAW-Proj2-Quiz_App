@@ -1,11 +1,19 @@
 package classes;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class QuizEngine {
 
+    private static final String RECORDS_PATH = "source/data/RecordsDataBase.json";
     private static final int MAX_CONSECUTIVE_ERRORS = 3;
     private static final int STREAK_BONUS_THRESHOLD = 3;
     private static final int STREAK_BONUS_POINTS = 5;
@@ -37,6 +45,7 @@ public class QuizEngine {
     public QuizEngine() {
         this.questionBank = new QuestionBank();
         this.history = new ArrayList<>();
+        LoadRecords();
     }
 
     public QuestionBank GetQuestionBank() {
@@ -185,6 +194,58 @@ public class QuizEngine {
 
     public void SaveRecord() {
         history.add(new GameRecord(username, correctCount, incorrectCount, category));
+        WriteRecords();
+    }
+
+    private void LoadRecords() {
+        Path path = Paths.get(RECORDS_PATH);
+        if (!Files.exists(path)) {
+            return;
+        }
+        try {
+            String content = new String(Files.readAllBytes(path), StandardCharsets.UTF_8);
+            if (content.startsWith("\uFEFF")) {
+                content = content.substring(1);
+            }
+            if (content.trim().isEmpty()) {
+                return;
+            }
+            JSONArray array = new JSONArray(content);
+            for (int iter = 0; iter < array.length(); iter++) {
+                JSONObject obj = array.getJSONObject(iter);
+                history.add(new GameRecord(
+                        obj.getString("username"),
+                        obj.getString("date"),
+                        obj.getInt("correct"),
+                        obj.getInt("incorrect"),
+                        obj.getString("category")
+                ));
+            }
+        } catch (Exception exception) {
+            System.err.println("[QuizEngine] Error loading records: " + exception.getMessage());
+        }
+    }
+
+    private void WriteRecords() {
+        try {
+            Path path = Paths.get(RECORDS_PATH);
+            if (path.getParent() != null) {
+                Files.createDirectories(path.getParent());
+            }
+            JSONArray array = new JSONArray();
+            for (GameRecord record : history) {
+                JSONObject obj = new JSONObject();
+                obj.put("username", record.GetUsername());
+                obj.put("date", record.GetFormattedDate());
+                obj.put("correct", record.GetCorrect());
+                obj.put("incorrect", record.GetIncorrect());
+                obj.put("category", record.GetCategory());
+                array.put(obj);
+            }
+            Files.write(path, array.toString(4).getBytes(StandardCharsets.UTF_8));
+        } catch (IOException exception) {
+            System.err.println("[QuizEngine] Error saving records: " + exception.getMessage());
+        }
     }
 
     public String GetStatsText() {

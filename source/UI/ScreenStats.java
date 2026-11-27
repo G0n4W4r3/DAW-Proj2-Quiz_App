@@ -2,8 +2,6 @@ package UI;
 
 import classes.QuizEngine;
 import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -39,9 +37,7 @@ public class ScreenStats extends ScreenBase {
         statsPane.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JScrollPane scroll = new JScrollPane(statsPane);
-        scroll.setBorder(null);
-        scroll.setOpaque(false);
-        scroll.getViewport().setOpaque(false);
+        UsrIntFactory.StyleScrollPane(scroll);
         
         JPanel tableContainer = UsrIntFactory.CardPanel();
         tableContainer.setLayout(new BorderLayout());

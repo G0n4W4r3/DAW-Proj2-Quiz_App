@@ -4,6 +4,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class GameRecord {
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
     private final String username;
     private final LocalDateTime finishedAt;
     private final int correct;
@@ -16,6 +18,14 @@ public class GameRecord {
         this.incorrect = incorrect;
         this.category = category;
         this.finishedAt = LocalDateTime.now();
+    }
+
+    public GameRecord(String username, String formattedDate, int correct, int incorrect, String category) {
+        this.username = username;
+        this.finishedAt = LocalDateTime.parse(formattedDate, FORMATTER);
+        this.correct = correct;
+        this.incorrect = incorrect;
+        this.category = category;
     }
 
     public String GetUsername() {
@@ -39,6 +49,6 @@ public class GameRecord {
     }
 
     public String GetFormattedDate() {
-        return finishedAt.format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss"));
+        return finishedAt.format(FORMATTER);
     }
 }

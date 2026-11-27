@@ -2,7 +2,6 @@
 # App Quiz Tinença Responsable
 
 TODO LIST:
-+ Hacer sistema funcional de guardado y lectura de records mediante json
 + Wireframe usando el resultado como base
 + Copiar estilo en figma
 + Hacer capturas de esta app resultante

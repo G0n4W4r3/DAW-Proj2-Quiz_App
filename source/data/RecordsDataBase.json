@@ -1,0 +1,51 @@
+[
+    {
+        "date": "27/11/2026 10:25:39",
+        "correct": 2,
+        "incorrect": 3,
+        "category": "Gossos",
+        "username": "Pep"
+    },
+    {
+        "date": "27/11/2026 10:26:10",
+        "correct": 2,
+        "incorrect": 3,
+        "category": "Gossos",
+        "username": "Gil"
+    },
+    {
+        "date": "27/11/2026 10:26:22",
+        "correct": 1,
+        "incorrect": 4,
+        "category": "Gossos",
+        "username": "Pol"
+    },
+    {
+        "date": "27/11/2026 10:26:32",
+        "correct": 2,
+        "incorrect": 3,
+        "category": "Gossos",
+        "username": "Pol"
+    },
+    {
+        "date": "27/11/2026 10:26:56",
+        "correct": 1,
+        "incorrect": 3,
+        "category": "Gossos",
+        "username": "Pol"
+    },
+    {
+        "date": "27/11/2026 10:27:07",
+        "correct": 0,
+        "incorrect": 3,
+        "category": "Gossos",
+        "username": "Pol"
+    },
+    {
+        "date": "27/11/2026 10:27:21",
+        "correct": 0,
+        "incorrect": 3,
+        "category": "Gossos",
+        "username": "Manolo"
+    }
+]
