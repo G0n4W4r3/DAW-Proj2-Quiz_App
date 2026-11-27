@@ -43,7 +43,7 @@ public final class UsrIntFactory {
 
     public static JButton OutlineButton(String text) {
         RoundedButton newButton = new RoundedButton(text, ThemeStyle.SIMPLE_WHITE, ThemeStyle.SPECIAL_DARK_BLUE, RADIUS_BUTTON);
-        newButton.setFont(ThemeStyle.FONT_BUTTON);
+        newButton.setFont(ThemeStyle.FONT_BODY);
         newButton.setForeground(ThemeStyle.SPECIAL_DARK_BLUE);
         newButton.setPreferredSize(new Dimension(320, 80));
         newButton.setHorizontalAlignment(SwingConstants.CENTER);

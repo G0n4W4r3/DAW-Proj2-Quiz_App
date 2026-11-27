@@ -184,7 +184,7 @@
         "category": "Gossos",
                 "answers":{
             "A": {
-                "content": "Si és un cadell cal esperar als 3 mesos ia partir d'aquí 1 cop com a màxim al més fins que sigui adult, aleshores serà cada 1 a 3 mesos.",
+                "content": "Si és un cadell cal esperar als 3 mesos i a partir d'aquí 1 cop com a màxim al més fins que sigui adult, aleshores serà cada 1 a 3 mesos.",
                 "correct": true
             },
             "B": {
@@ -228,7 +228,7 @@
                 "correct": false
             },
             "C": {
-                "content": "El millor és que tinguin el seu propi llit i que la faci servir de la manera més continuada possible.",
+                "content": "El millor és que tinguin el seu propi llit i que el faci servir de la manera més continuada possible.",
                 "correct": true
             }
         }

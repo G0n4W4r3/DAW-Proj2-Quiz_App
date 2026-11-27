@@ -25,12 +25,13 @@ public final class ThemeStyle {
     public static final Color VISIT_ID_TEXT = Color.decode("#888888");
 
     private static final Font ABEL_BASE = LoadFont("/assets/font-Abel.ttf");
+    private static final Font IOSEVKA_BASE = LoadFont("/assets/font-Iosevka_Charon_Mono.ttf");
     private static final Font INDIE_FLOWER_BASE = LoadFont("/assets/font-Indie_Flower.ttf");
     private static final Font PATRICK_HAND_BASE = LoadFont("/assets/font-Patrick_Hand.ttf");
 
     public static final Font FONT_TITLE = PATRICK_HAND_BASE.deriveFont(Font.BOLD, 28f);
     public static final Font FONT_SUB = INDIE_FLOWER_BASE.deriveFont(Font.PLAIN, 24f);
-    public static final Font FONT_BODY = ABEL_BASE.deriveFont(Font.PLAIN, 14f);
+    public static final Font FONT_BODY = IOSEVKA_BASE.deriveFont(Font.PLAIN, 14f);
     public static final Font FONT_BUTTON = ABEL_BASE.deriveFont(Font.BOLD, 15f);
 
     private static Font LoadFont(String path) {

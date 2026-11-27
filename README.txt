@@ -3,13 +3,10 @@
 
 TODO LIST:
 - Aplicar el estilo del Manual de Identidad:
-+ Hacer que la font Abel se vea bien o si no buscar alternativa similar
 + Aplicar colores mejor (textos, botones, fondo y formas), podría añadir una barra superior y inferior para dividir el espacio
-+ ¿Puedo intentar añadir algún tipo de animaciones en los diferentes elementos de la pantalla...?
 
 - Ajustes de programación:
 + Hacer sistema funcional de guardado y lectura de records mediante json
-+ Añadir un switch en la pantalla de inicio que permite activar o no un crontrareloj para hacer las preguntas con tiempo (el modo de juego se tendrá que ver reflejado en el record)
 + En QuizEngine.java estoy usando el tipo StringBuilder en GetStatsText, es necesario?
 + Hacer una limpieza de cuales son los imports que realmente necesito
 + Se podría mostrar cual era la correcta de verdad y cual era la falsa en el tiempo de entre preguntas.
