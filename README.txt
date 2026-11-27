@@ -7,9 +7,6 @@ TODO LIST:
 
 - Ajustes de programación:
 + Hacer sistema funcional de guardado y lectura de records mediante json
-+ En QuizEngine.java estoy usando el tipo StringBuilder en GetStatsText, es necesario?
-+ Hacer una limpieza de cuales son los imports que realmente necesito
-+ Se podría mostrar cual era la correcta de verdad y cual era la falsa en el tiempo de entre preguntas.
 
 - Después de acabar con la App:
 + Wireframe usando el resultado como base

@@ -52,6 +52,27 @@ public final class UsrIntFactory {
         return newButton;
     }
 
+    public static void ResetAnswerButton(JButton button) {
+        if (button instanceof RoundedButton) {
+            ((RoundedButton) button).setColors(ThemeStyle.SIMPLE_WHITE, ThemeStyle.SPECIAL_DARK_BLUE);
+        }
+        button.setForeground(ThemeStyle.SPECIAL_DARK_BLUE);
+    }
+
+    public static void MarkAnswerCorrect(JButton button) {
+        if (button instanceof RoundedButton) {
+            ((RoundedButton) button).setColors(ThemeStyle.BADGE_YES_BG, ThemeStyle.BADGE_YES_BORDER);
+        }
+        button.setForeground(ThemeStyle.BADGE_YES_TEXT);
+    }
+
+    public static void MarkAnswerIncorrect(JButton button) {
+        if (button instanceof RoundedButton) {
+            ((RoundedButton) button).setColors(ThemeStyle.BADGE_NO_BG, ThemeStyle.BADGE_NO_BORDER);
+        }
+        button.setForeground(ThemeStyle.BADGE_NO_TEXT);
+    }
+
     private static JButton StyledButton(String text, Color bg, Color fg, Color borderColor) {
         RoundedButton newButton = new RoundedButton(text, bg, borderColor, RADIUS_BUTTON);
         newButton.setFont(ThemeStyle.FONT_BUTTON);
@@ -194,8 +215,8 @@ public final class UsrIntFactory {
     }
 
     private static class RoundedButton extends JButton {
-        private final Color bgColor;
-        private final Color borderColor;
+        private Color bgColor;
+        private Color borderColor;
         private final int radius;
 
         public RoundedButton(String text, Color bgColor, Color borderColor, int radius) {
@@ -207,6 +228,12 @@ public final class UsrIntFactory {
             setContentAreaFilled(false);
             setFocusPainted(false);
             setCursor(new Cursor(Cursor.HAND_CURSOR));
+        }
+
+        public void setColors(Color bgColor, Color borderColor) {
+            this.bgColor = bgColor;
+            this.borderColor = borderColor;
+            repaint();
         }
 
         @Override

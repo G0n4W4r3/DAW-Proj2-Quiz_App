@@ -33,12 +33,13 @@ public class ScreenQuiz extends ScreenBase {
     public static final String TEXT_CONFIRM_SETUP = "Tornar a la configuració";
     public static final String TEXT_CONFIRM_NO = "Cancel·lar";
 
-    private static final int FEEDBACK_DELAY_MS = 1200;
+    private static final int FEEDBACK_DELAY_MS = 2400;
 
     private final JLabel progressLabel;
     private final JLabel questionLabel;
     private final JLabel feedbackLabel;
     private final JButton[] answerButtons;
+    private boolean answersLocked;
 
     public ScreenQuiz(UsrIntManager manager) {
         super(manager);
@@ -118,10 +119,13 @@ public class ScreenQuiz extends ScreenBase {
         
         questionLabel.setText(String.format(TEXT_QUESTION_WRAP, currentQuestion.GetContent()));
         feedbackLabel.setText(" ");
+        
+        answersLocked = false;
 
         Answer[] answers = engine.GetCurrentAnswers();
         for (int iter = 0; iter < answerButtons.length; iter++) {
             answerButtons[iter].setText(String.format(TEXT_ANSWER_WRAP, answers[iter].GetAnswerContent()));
+            UsrIntFactory.ResetAnswerButton(answerButtons[iter]);
             answerButtons[iter].setEnabled(true);
         }
         
@@ -130,12 +134,25 @@ public class ScreenQuiz extends ScreenBase {
     }
 
     private void OnAnswerClick(int idx) {
+        if (answersLocked) {
+            return;
+        }
+        answersLocked = true;
+
         QuizEngine engine = manager.GetEngine();
         boolean correct = engine.SubmitAnswer(idx);
 
         feedbackLabel.setText(correct ? TEXT_CORRECT : TEXT_INCORRECT);
-        for (JButton answerbuttton : answerButtons) {
-            answerbuttton.setEnabled(false);
+
+        Answer[] answers = engine.GetCurrentAnswers();
+        for (int i = 0; i < answers.length; i++) {
+            if (answers[i].GetIsCorrect()) {
+                UsrIntFactory.MarkAnswerCorrect(answerButtons[i]);
+            } else if (i == idx) {
+                UsrIntFactory.MarkAnswerIncorrect(answerButtons[i]);
+            } else {
+                UsrIntFactory.ResetAnswerButton(answerButtons[i]);
+            }
         }
 
         Timer timer = new Timer(FEEDBACK_DELAY_MS, e -> {
