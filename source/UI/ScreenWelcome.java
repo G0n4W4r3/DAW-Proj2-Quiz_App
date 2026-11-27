@@ -6,8 +6,10 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.io.File;
@@ -22,7 +24,9 @@ public class ScreenWelcome extends ScreenBase {
     public ScreenWelcome(UsrIntManager manager) {
         super(manager);
 
-        setLayout(new GridBagLayout());
+        JLabel title = UsrIntFactory.Title(TEXT_TITLE);
+        title.setHorizontalAlignment(JLabel.CENTER);
+        headerPanel.add(title, BorderLayout.CENTER);
 
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
@@ -39,16 +43,19 @@ public class ScreenWelcome extends ScreenBase {
         }
         logoLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel title = UsrIntFactory.Title(TEXT_TITLE);
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
-
         JLabel subtitle = UsrIntFactory.Subtitle(TEXT_SUBTITLE);
         subtitle.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JPanel buttonsPanel = new JPanel();
-        buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
-        buttonsPanel.setBackground(ThemeStyle.VISIT_BG);
-        buttonsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        center.add(Box.createVerticalGlue());
+        center.add(logoLabel);
+        center.add(Box.createRigidArea(new Dimension(0, 30)));
+        center.add(subtitle);
+        center.add(Box.createVerticalGlue());
+
+        add(center, BorderLayout.CENTER);
+
+        JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
+        buttonsPanel.setOpaque(false);
 
         JButton start = UsrIntFactory.PrimaryButton(TEXT_START);
         start.addActionListener(e -> manager.Show(UsrIntManager.SETUP));
@@ -57,18 +64,12 @@ public class ScreenWelcome extends ScreenBase {
         exit.addActionListener(e -> System.exit(0));
 
         buttonsPanel.add(start);
-        buttonsPanel.add(Box.createRigidArea(new Dimension(20, 0)));
         buttonsPanel.add(exit);
 
-        center.add(logoLabel);
-        center.add(Box.createRigidArea(new Dimension(0, 30)));
-        center.add(title);
-        center.add(Box.createRigidArea(new Dimension(0, 10)));
-        center.add(subtitle);
-        center.add(Box.createRigidArea(new Dimension(0, 40)));
-        center.add(buttonsPanel);
-
-        add(center);
+        JPanel footerWrapper = new JPanel(new GridBagLayout());
+        footerWrapper.setOpaque(false);
+        footerWrapper.add(buttonsPanel);
+        footerPanel.add(footerWrapper, BorderLayout.CENTER);
     }
 
     @Override

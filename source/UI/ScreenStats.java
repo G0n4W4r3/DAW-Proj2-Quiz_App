@@ -10,8 +10,8 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextPane;
 import java.awt.BorderLayout;
-import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
 
 public class ScreenStats extends ScreenBase {
@@ -25,14 +25,12 @@ public class ScreenStats extends ScreenBase {
     public ScreenStats(UsrIntManager manager) {
         super(manager);
 
-        setLayout(new GridBagLayout());
-
-        JPanel center = new JPanel();
-        center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        center.setBackground(ThemeStyle.VISIT_BG);
-
         JLabel title = UsrIntFactory.Title(TEXT_TITLE);
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        title.setHorizontalAlignment(JLabel.CENTER);
+        headerPanel.add(title, BorderLayout.CENTER);
+
+        JPanel centerWrapper = new JPanel(new GridBagLayout());
+        centerWrapper.setBackground(ThemeStyle.VISIT_BG);
 
         statsPane = new JTextPane();
         statsPane.setContentType("text/html");
@@ -47,15 +45,15 @@ public class ScreenStats extends ScreenBase {
         
         JPanel tableContainer = UsrIntFactory.CardPanel();
         tableContainer.setLayout(new BorderLayout());
-        tableContainer.setAlignmentX(Component.CENTER_ALIGNMENT);
         tableContainer.setPreferredSize(new Dimension(650, 300));
         tableContainer.setMaximumSize(new Dimension(650, 300));
         tableContainer.add(scroll, BorderLayout.CENTER);
 
-        JPanel buttonsPanel = new JPanel();
-        buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
-        buttonsPanel.setBackground(ThemeStyle.VISIT_BG);
-        buttonsPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
+        centerWrapper.add(tableContainer);
+        add(centerWrapper, BorderLayout.CENTER);
+
+        JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 20, 0));
+        buttonsPanel.setOpaque(false);
 
         JButton goToSetup = UsrIntFactory.PrimaryButton(TEXT_SETUP);
         goToSetup.addActionListener(e -> manager.Show(UsrIntManager.SETUP));
@@ -64,16 +62,12 @@ public class ScreenStats extends ScreenBase {
         exit.addActionListener(e -> System.exit(0));
 
         buttonsPanel.add(goToSetup);
-        buttonsPanel.add(Box.createRigidArea(new Dimension(20, 0)));
         buttonsPanel.add(exit);
 
-        center.add(title);
-        center.add(Box.createRigidArea(new Dimension(0, 30)));
-        center.add(tableContainer);
-        center.add(Box.createRigidArea(new Dimension(0, 40)));
-        center.add(buttonsPanel);
-
-        add(center);
+        JPanel footerWrapper = new JPanel(new GridBagLayout());
+        footerWrapper.setOpaque(false);
+        footerWrapper.add(buttonsPanel);
+        footerPanel.add(footerWrapper, BorderLayout.CENTER);
     }
 
     @Override

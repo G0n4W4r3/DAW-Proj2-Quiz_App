@@ -24,6 +24,8 @@ import java.awt.Graphics2D;
 import java.awt.Insets;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 public final class UsrIntFactory {
 
@@ -73,12 +75,19 @@ public final class UsrIntFactory {
         button.setForeground(ThemeStyle.BADGE_NO_TEXT);
     }
 
+    public static void SetHoverEnabled(JButton button, boolean enabled) {
+        if (button instanceof RoundedButton) {
+            ((RoundedButton) button).setHoverEnabled(enabled);
+        }
+    }
+
     private static JButton StyledButton(String text, Color bg, Color fg, Color borderColor) {
         RoundedButton newButton = new RoundedButton(text, bg, borderColor, RADIUS_BUTTON);
         newButton.setFont(ThemeStyle.FONT_BUTTON);
         newButton.setForeground(fg);
-        newButton.setPreferredSize(new Dimension(200, 42));
-        newButton.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        // Reducido ligeramente de 200 a 170 para que quepan mejor
+        newButton.setPreferredSize(new Dimension(170, 42)); 
+        newButton.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
         return newButton;
     }
 
@@ -175,6 +184,17 @@ public final class UsrIntFactory {
                 JButton button = super.createArrowButton();
                 button.setBorder(BorderFactory.createEmptyBorder());
                 button.setOpaque(false);
+                button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                button.addMouseListener(new MouseAdapter() {
+                    @Override
+                    public void mouseEntered(MouseEvent e) {
+                        comboBox.repaint();
+                    }
+                    @Override
+                    public void mouseExited(MouseEvent e) {
+                        comboBox.repaint();
+                    }
+                });
                 return button;
             }
             
@@ -182,9 +202,24 @@ public final class UsrIntFactory {
             public void paintCurrentValueBackground(Graphics g, Rectangle bounds, boolean hasFocus) {
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(ThemeStyle.SIMPLE_WHITE);
+                if (comboBox.getMousePosition() != null) {
+                    g2.setColor(ThemeStyle.SIMPLE_WHITE.darker());
+                } else {
+                    g2.setColor(ThemeStyle.SIMPLE_WHITE);
+                }
                 g2.fillRoundRect(0, 0, comboBox.getWidth() - 1, comboBox.getHeight() - 1, RADIUS_FIELD, RADIUS_FIELD);
                 g2.dispose();
+            }
+        });
+        
+        comboBox.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                comboBox.repaint();
+            }
+            @Override
+            public void mouseExited(MouseEvent e) {
+                comboBox.repaint();
             }
         });
     }
@@ -210,14 +245,37 @@ public final class UsrIntFactory {
             if (c instanceof JButton) {
                 JButton btn = (JButton) c;
                 btn.setOpaque(false);
+                btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
+                btn.addMouseListener(new MouseAdapter() {
+                    @Override
+                    public void mouseEntered(MouseEvent e) {
+                        spinner.repaint();
+                    }
+                    @Override
+                    public void mouseExited(MouseEvent e) {
+                        spinner.repaint();
+                    }
+                });
             }
         }
+        spinner.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                spinner.repaint();
+            }
+            @Override
+            public void mouseExited(MouseEvent e) {
+                spinner.repaint();
+            }
+        });
     }
 
     private static class RoundedButton extends JButton {
         private Color bgColor;
         private Color borderColor;
         private final int radius;
+        private boolean isHovered;
+        private boolean hoverEnabled = true;
 
         public RoundedButton(String text, Color bgColor, Color borderColor, int radius) {
             super(text);
@@ -228,6 +286,23 @@ public final class UsrIntFactory {
             setContentAreaFilled(false);
             setFocusPainted(false);
             setCursor(new Cursor(Cursor.HAND_CURSOR));
+            
+            addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseEntered(MouseEvent e) {
+                    if (hoverEnabled) {
+                        isHovered = true;
+                        repaint();
+                    }
+                }
+                @Override
+                public void mouseExited(MouseEvent e) {
+                    if (hoverEnabled) {
+                        isHovered = false;
+                        repaint();
+                    }
+                }
+            });
         }
 
         public void setColors(Color bgColor, Color borderColor) {
@@ -236,18 +311,29 @@ public final class UsrIntFactory {
             repaint();
         }
 
+        public void setHoverEnabled(boolean hoverEnabled) {
+            this.hoverEnabled = hoverEnabled;
+            if (!hoverEnabled) {
+                this.isHovered = false;
+                repaint();
+            }
+        }
+
         @Override
         protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-            if (bgColor != null) {
-                g2.setColor(bgColor);
+            Color currentBg = (isHovered && hoverEnabled && bgColor != null) ? bgColor.darker() : bgColor;
+            Color currentBorder = (isHovered && hoverEnabled && borderColor != null) ? borderColor.darker() : borderColor;
+
+            if (currentBg != null) {
+                g2.setColor(currentBg);
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), radius, radius);
             }
 
-            if (borderColor != null) {
-                g2.setColor(borderColor);
+            if (currentBorder != null) {
+                g2.setColor(currentBorder);
                 g2.setStroke(new BasicStroke(1));
                 g2.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, radius, radius);
             }

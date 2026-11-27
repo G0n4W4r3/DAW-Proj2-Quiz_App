@@ -10,9 +10,11 @@ import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
 import java.util.List;
 
@@ -40,19 +42,16 @@ public class ScreenSetup extends ScreenBase {
     public ScreenSetup(UsrIntManager manager) {
         super(manager);
 
-        setLayout(new GridBagLayout());
-
-        JPanel center = new JPanel();
-        center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
-        center.setBackground(ThemeStyle.VISIT_BG);
-
         JLabel title = UsrIntFactory.Title(TEXT_TITLE);
-        title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        title.setHorizontalAlignment(JLabel.CENTER);
+        headerPanel.add(title, BorderLayout.CENTER);
 
+        JPanel centerWrapper = new JPanel(new GridBagLayout());
+        centerWrapper.setBackground(ThemeStyle.VISIT_BG);
+        
         JPanel formPanel = new JPanel();
         formPanel.setLayout(new BoxLayout(formPanel, BoxLayout.Y_AXIS));
         formPanel.setBackground(ThemeStyle.VISIT_BG);
-        formPanel.setAlignmentX(Component.CENTER_ALIGNMENT);
         formPanel.setMaximumSize(new Dimension(FORM_WIDTH, 250));
         formPanel.setPreferredSize(new Dimension(FORM_WIDTH, 250));
 
@@ -96,14 +95,14 @@ public class ScreenSetup extends ScreenBase {
         formPanel.add(Box.createRigidArea(new Dimension(0, 5)));
         formPanel.add(errorLabel);
 
-        JButton start = UsrIntFactory.PrimaryButton(TEXT_START_BUTTON);
-        start.setAlignmentX(Component.CENTER_ALIGNMENT);
-        start.addActionListener(e -> OnStart());
+        centerWrapper.add(formPanel);
+        add(centerWrapper, BorderLayout.CENTER);
 
-        JPanel secondaryButtons = new JPanel();
-        secondaryButtons.setLayout(new BoxLayout(secondaryButtons, BoxLayout.X_AXIS));
-        secondaryButtons.setBackground(ThemeStyle.VISIT_BG);
-        secondaryButtons.setAlignmentX(Component.CENTER_ALIGNMENT);
+        JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        buttonsPanel.setOpaque(false);
+
+        JButton start = UsrIntFactory.PrimaryButton(TEXT_START_BUTTON);
+        start.addActionListener(e -> OnStart());
 
         JButton stats = UsrIntFactory.SecondaryButton(TEXT_STATS_BUTTON);
         stats.addActionListener(e -> manager.Show(UsrIntManager.STATS));
@@ -114,21 +113,15 @@ public class ScreenSetup extends ScreenBase {
         JButton exit = UsrIntFactory.SecondaryButton(TEXT_EXIT_BUTTON);
         exit.addActionListener(e -> System.exit(0));
 
-        secondaryButtons.add(stats);
-        secondaryButtons.add(Box.createRigidArea(new Dimension(10, 0)));
-        secondaryButtons.add(back);
-        secondaryButtons.add(Box.createRigidArea(new Dimension(10, 0)));
-        secondaryButtons.add(exit);
+        buttonsPanel.add(start);
+        buttonsPanel.add(stats);
+        buttonsPanel.add(back);
+        buttonsPanel.add(exit);
 
-        center.add(title);
-        center.add(Box.createRigidArea(new Dimension(0, 30)));
-        center.add(formPanel);
-        center.add(Box.createRigidArea(new Dimension(0, 20)));
-        center.add(start);
-        center.add(Box.createRigidArea(new Dimension(0, 20)));
-        center.add(secondaryButtons);
-
-        add(center);
+        JPanel footerWrapper = new JPanel(new GridBagLayout());
+        footerWrapper.setOpaque(false);
+        footerWrapper.add(buttonsPanel);
+        footerPanel.add(footerWrapper, BorderLayout.CENTER);
     }
 
     private void UpdateMaxAmount() {

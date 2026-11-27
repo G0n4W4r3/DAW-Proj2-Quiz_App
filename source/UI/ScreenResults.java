@@ -7,7 +7,9 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
 
 public class ScreenResults extends ScreenBase {
@@ -24,14 +26,16 @@ public class ScreenResults extends ScreenBase {
     public ScreenResults(UsrIntManager manager) {
         super(manager);
 
-        setLayout(new GridBagLayout());
+        JLabel title = UsrIntFactory.Title(TEXT_TITLE);
+        title.setHorizontalAlignment(JLabel.CENTER);
+        headerPanel.add(title, BorderLayout.CENTER);
+
+        JPanel centerWrapper = new JPanel(new GridBagLayout());
+        centerWrapper.setBackground(ThemeStyle.VISIT_BG);
 
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
         center.setBackground(ThemeStyle.VISIT_BG);
-
-        JLabel title = UsrIntFactory.Title(TEXT_TITLE);
-        title.setAlignmentX(CENTER_ALIGNMENT);
 
         messageLabel = UsrIntFactory.Subtitle(" ");
         messageLabel.setAlignmentX(CENTER_ALIGNMENT);
@@ -41,10 +45,15 @@ public class ScreenResults extends ScreenBase {
         dataLabel.setAlignmentX(CENTER_ALIGNMENT);
         dataLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
-        JPanel buttonsPanel = new JPanel();
-        buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
-        buttonsPanel.setBackground(ThemeStyle.VISIT_BG);
-        buttonsPanel.setAlignmentX(CENTER_ALIGNMENT);
+        center.add(messageLabel);
+        center.add(Box.createRigidArea(new Dimension(0, 20)));
+        center.add(dataLabel);
+
+        centerWrapper.add(center);
+        add(centerWrapper, BorderLayout.CENTER);
+
+        JPanel buttonsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
+        buttonsPanel.setOpaque(false);
 
         JButton playAgain = UsrIntFactory.PrimaryButton(TEXT_PLAY_AGAIN);
         playAgain.addActionListener(e -> manager.Show(UsrIntManager.SETUP));
@@ -56,20 +65,13 @@ public class ScreenResults extends ScreenBase {
         exit.addActionListener(e -> System.exit(0));
 
         buttonsPanel.add(playAgain);
-        buttonsPanel.add(Box.createRigidArea(new Dimension(15, 0)));
         buttonsPanel.add(seeStats);
-        buttonsPanel.add(Box.createRigidArea(new Dimension(15, 0)));
         buttonsPanel.add(exit);
 
-        center.add(title);
-        center.add(Box.createRigidArea(new Dimension(0, 40)));
-        center.add(messageLabel);
-        center.add(Box.createRigidArea(new Dimension(0, 20)));
-        center.add(dataLabel);
-        center.add(Box.createRigidArea(new Dimension(0, 50)));
-        center.add(buttonsPanel);
-
-        add(center);
+        JPanel footerWrapper = new JPanel(new GridBagLayout());
+        footerWrapper.setOpaque(false);
+        footerWrapper.add(buttonsPanel);
+        footerPanel.add(footerWrapper, BorderLayout.CENTER);
     }
 
     @Override
