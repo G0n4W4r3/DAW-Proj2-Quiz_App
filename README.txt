@@ -1,6 +1,9 @@
 ## PEDRO GONZÁLEZ NAVARRO
 # "App Quiz Tinença Responsable"
 
+REPO:
+https://github.com/G0n4W4r3/DAW-Proj2-Quiz_App.git
+
 INTRO:
 Tal como se me comentó en Proyecto 1 con el Virtual Pet, mi idea con esta práctica era hacer una app con "java.swing" y +.
 A continuación detallaré que otras cosas extra he hecho y como las he implementado...
@@ -37,12 +40,3 @@ No está diseñado de forma excelente, ni a nivel de codigo, entre otras cosas p
 Pero creo que por lo general ha quedado bastante bien y me ha permitido mejorar sobre las bases de java y swing del proyecto anterior.
 Mi principal aprendizaje es que swing sirve si quieres hacer apps esquemáticas, pero para seguir manuales de identidad de diseños más modernos, puede ser un quebradero de cabeza.
 Para la siguiente buscaré más opciones pero que se adapten a mi estilo de trabajo.
-
-[BORRAR CUANDO TODO ESTÉ ACABADO] ToDos:
-+ Wireframe usando el resultado como base
-+ Copiar estilo en figma
-+ Hacer capturas de esta app resultante
-+ Meter estas tres ultimas cosas en el doc de postmortem de diseño
-+ Hacer test cases en el doc de software testing
-+ Intentar generar ejecutable de esta app (tendré que hacer que la lectura y escritura de jsons se guarde en alguna parte...)
-+ Entregarlo todo (diseño, los docs, el https del repo y este workspace en .zip)
