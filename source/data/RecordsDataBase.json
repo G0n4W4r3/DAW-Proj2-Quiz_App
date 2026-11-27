@@ -47,5 +47,12 @@
         "incorrect": 3,
         "category": "Gossos",
         "username": "Manolo"
+    },
+    {
+        "date": "27/11/2026 11:12:41",
+        "correct": 1,
+        "incorrect": 4,
+        "category": "Gossos",
+        "username": "Pep"
     }
 ]
